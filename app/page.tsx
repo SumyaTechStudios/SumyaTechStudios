@@ -3,6 +3,7 @@
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { ServicesSection } from '@/components/services/ServicesSection';
+import { TestimonialsSection } from '@/components/testimonials/TestimonialsSection';
 import { IdeaToImpactSection } from '@/components/process/IdeaToImpactSection';
 import { PortfolioSection } from '@/components/portfolio/PortfolioSection';
 import { ProcessSection } from '@/components/timeline/ProcessSection';
@@ -21,6 +22,8 @@ export default function Home() {
       <HeroSection />
       <BotanicalFlourish variant="divider" />
       <ServicesSection />
+      <BotanicalFlourish variant="divider" />
+      <TestimonialsSection />
       <BotanicalFlourish variant="divider" />
       <IdeaToImpactSection />
       <BotanicalFlourish variant="divider" />
