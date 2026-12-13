@@ -1,21 +1,21 @@
 'use client';
 
 export function JsonLd() {
-  const baseUrl = 'https://sumyawebstudio.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in';
 
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${baseUrl}/#organization`,
-    name: 'Sumya Web Studio',
-    alternateName: ['SWS', 'Sumya Web Studio Digital Agency'],
+    name: 'Sumya Tech Studios',
+    alternateName: ['STS', 'Sumya Tech Studios Digital Agency'],
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/logo.png`,
     description:
-      'Sumya Web Studio designs and engineers high-performance 3D WebGL websites, AI solutions, web applications, custom software, and executive portfolios built to move businesses forward in 7-day engineering sprints.',
+      'Sumya Tech Studios designs and engineers high-performance 3D WebGL websites, AI solutions, web applications, custom software, and executive portfolios built to move businesses forward in 7-day engineering sprints.',
     telephone: '+91 7867896369',
-    email: 'sumyawebstudio@gmail.com',
+    email: 'info@sumyatechstudios.in',
     priceRange: '₹10,000 - ₹3,00,000+',
     address: {
       '@type': 'PostalAddress',
@@ -88,7 +88,7 @@ export function JsonLd() {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
-    name: 'Sumya Web Studio',
+    name: 'Sumya Tech Studios',
     description: 'Digital Products Built to Move Businesses Forward',
     publisher: {
       '@id': `${baseUrl}/#organization`,
@@ -101,34 +101,34 @@ export function JsonLd() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What is Sumya Web Studio?',
+        name: 'What is Sumya Tech Studios?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sumya Web Studio is a premium digital product studio specializing in high-performance Next.js websites, 3D WebGL interactive experiences, AI solutions, custom software, and executive portfolios built to move ambitious businesses forward.',
+          text: 'Sumya Tech Studios is a premium digital product studio specializing in high-performance Next.js websites, 3D WebGL interactive experiences, AI solutions, custom software, and executive portfolios built to move ambitious businesses forward.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How fast can Sumya Web Studio launch a digital product?',
+        name: 'How fast can Sumya Tech Studios launch a digital product?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sumya Web Studio offers a signature 7-Day Engineering Sprint model that guarantees rapid launch predictability: Day 1 Blueprinting, Day 2 UI/UX, Days 3-4 Full-Stack Build, Days 5-6 QA & Lighthouse 90+ Optimization, and Day 7 Global Edge Deployment.',
+          text: 'Sumya Tech Studios offers a signature 7-Day Engineering Sprint model that guarantees rapid launch predictability: Day 1 Blueprinting, Day 2 UI/UX, Days 3-4 Full-Stack Build, Days 5-6 QA & Lighthouse 90+ Optimization, and Day 7 Global Edge Deployment.',
         },
       },
       {
         '@type': 'Question',
-        name: 'What services does Sumya Web Studio provide?',
+        name: 'What services does Sumya Tech Studios provide?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sumya Web Studio provides Website Development, Executive & Personal Portfolios, AI Solutions & Chatbots, Custom Software & SaaS Applications, UI/UX Design, Business Automation, E-Commerce Storefronts, and 3D WebGL Interactive Experiences.',
+          text: 'Sumya Tech Studios provides Website Development, Executive & Personal Portfolios, AI Solutions & Chatbots, Custom Software & SaaS Applications, UI/UX Design, Business Automation, E-Commerce Storefronts, and 3D WebGL Interactive Experiences.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How can I start a project with Sumya Web Studio?',
+        name: 'How can I start a project with Sumya Tech Studios?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'You can submit a project inquiry via the website contact form, email sumyawebstudio@gmail.com, or call/WhatsApp +91 7867896369 directly.',
+          text: 'You can submit a project inquiry via the website contact form, email info@sumyatechstudios.in, or call/WhatsApp +91 7867896369 directly.',
         },
       },
     ],

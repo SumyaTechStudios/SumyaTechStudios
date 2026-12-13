@@ -262,7 +262,7 @@ export default function RadialOrbitalTimeline({
           <div className="absolute flex items-center justify-center z-10 pointer-events-none">
             <img
               src="/logo.png"
-              alt="Sumya Web Studio Logo"
+              alt="Sumya Tech Studios Logo"
               loading="eager"
               // @ts-ignore
               fetchPriority="high"

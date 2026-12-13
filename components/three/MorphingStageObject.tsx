@@ -15,7 +15,7 @@ export function MorphingStageObject({ activeStage }: MorphingStageObjectProps) {
   const ringRef = useRef<THREE.Mesh>(null);
   const outerRingRef = useRef<THREE.Mesh>(null);
 
-  // Stage details related to Sumya Web Studio
+  // Stage details related to Sumya Tech Studios
   const stagesInfo = [
     { title: 'STAGE 01: IDEA & STRATEGY', desc: 'Transforming vision into digital blueprint' },
     { title: 'STAGE 02: UX & ARCHITECTURE', desc: 'Crafting high-conversion user journeys' },

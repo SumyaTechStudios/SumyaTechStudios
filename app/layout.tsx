@@ -31,18 +31,18 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyawebstudio.netlify.app';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Sumya Web Studio | Digital Products Built to Move Businesses Forward',
-    template: '%s | Sumya Web Studio',
+    default: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
+    template: '%s | Sumya Tech Studios',
   },
   description:
-    'Sumya Web Studio designs and engineers high-performance Next.js websites, 3D WebGL experiences, AI solutions, web applications, custom software, and executive portfolios in 7-day engineering sprints.',
+    'Sumya Tech Studios designs and engineers high-performance Next.js websites, 3D WebGL experiences, AI solutions, web applications, custom software, and executive portfolios in 7-day engineering sprints.',
   keywords: [
-    'Sumya Web Studio',
+    'Sumya Tech Studios',
     'Web Development Studio India',
     '3D WebGL Website Design',
     'Executive Brand Portfolios',
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
     'Business Automation',
     '7 Day Website Sprint',
   ],
-  authors: [{ name: 'Sumya Web Studio', url: baseUrl }],
-  creator: 'Sumya Web Studio',
-  publisher: 'Sumya Web Studio',
+  authors: [{ name: 'Sumya Tech Studios', url: baseUrl }],
+  creator: 'Sumya Tech Studios',
+  publisher: 'Sumya Tech Studios',
   formatDetection: {
     email: false,
     address: false,
@@ -64,18 +64,23 @@ export const metadata: Metadata = {
   alternates: {
     canonical: baseUrl,
   },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/logo.png',
+  },
   openGraph: {
-    title: 'Sumya Web Studio | Digital Products Built to Move Businesses Forward',
+    title: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
     description:
       'High-performance Next.js websites, 3D WebGL experiences, AI solutions, custom software, and executive portfolios engineered for ambitious companies.',
     url: baseUrl,
-    siteName: 'Sumya Web Studio',
+    siteName: 'Sumya Tech Studios',
     images: [
       {
         url: `${baseUrl}/logo.png`,
         width: 1200,
         height: 630,
-        alt: 'Sumya Web Studio Logo Mark',
+        alt: 'Sumya Tech Studios Logo Mark',
       },
     ],
     locale: 'en_US',
@@ -83,7 +88,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sumya Web Studio | Digital Products Built to Move Businesses Forward',
+    title: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
     description:
       'High-performance Next.js websites, 3D WebGL experiences, AI solutions, custom software, and executive portfolios.',
     images: [`${baseUrl}/logo.png`],
@@ -114,7 +119,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://sumyawebstudio.netlify.app" />
+        <link rel="dns-prefetch" href="https://sumyatechstudios.in" />
         <JsonLd />
         <script
           dangerouslySetInnerHTML={{

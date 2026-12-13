@@ -15,7 +15,7 @@ const initialMessages: Message[] = [
   {
     id: '1',
     sender: 'bot',
-    text: "Hello! Welcome to Sumya Web Studio.\nI'm your AI assistant. How can I help turn your idea into a high-converting digital product today?",
+    text: "Hello! Welcome to Sumya Tech Studios.\nI'm your AI assistant. How can I help turn your idea into a high-converting digital product today?",
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     actions: [
       { label: '🔥 15% Off Offer', action: 'offer' },
@@ -48,7 +48,7 @@ const knowledgeBase: Record<string, { reply: string; actions?: { label: string; 
     actions: [{ label: 'Request Custom Quote', action: 'contact' }],
   },
   contactDetails: {
-    reply: "You can reach the Sumya Web Studio engineering team directly via:\n• Phone / WhatsApp: +91 7867896369\n• Email: sumyawebstudio@gmail.com\n• Instagram: @sumya.web.studio\n\nWe respond to all project inquiries within 24 hours!",
+    reply: "You can reach the Sumya Tech Studios engineering team directly via:\n• Phone / WhatsApp: +91 7867896369\n• Email: info@sumyatechstudios.in\n• Website: sumyatechstudios.in\n• Instagram: @sumya.web.studio\n\nWe respond to all project inquiries within 24 hours!",
     actions: [{ label: 'Open Contact Form', action: 'scrollToContact' }],
   },
   techStack: {
@@ -60,7 +60,7 @@ const knowledgeBase: Record<string, { reply: string; actions?: { label: string; 
     actions: [{ label: 'Go to Contact Form', action: 'scrollToContact' }],
   },
   default: {
-    reply: "Thank you for asking! Sumya Web Studio specializes in ultra-fast Next.js web applications, 3D WebGL showcases, and AI business automation.\n\nWould you like to discuss your project requirements or claim our 15% discount offer?",
+    reply: "Thank you for asking! Sumya Tech Studios specializes in ultra-fast Next.js web applications, 3D WebGL showcases, and AI business automation.\n\nWould you like to discuss your project requirements or claim our 15% discount offer?",
     actions: [{ label: '🔥 Claim 15% Off', action: 'offer' }, { label: 'Start a Project', action: 'contact' }],
   },
 };

@@ -28,7 +28,7 @@ export function Logo({ className = '', showText = true, size = 'md', variant = '
       >
         <Image
           src="/logo.png"
-          alt="Sumya Web Studio Logo"
+          alt="Sumya Tech Studios Logo"
           width={180}
           height={180}
           className={`h-full w-full object-contain filter ${
@@ -56,7 +56,7 @@ export function Logo({ className = '', showText = true, size = 'md', variant = '
                 : 'text-purple-700 dark:text-luxury-dustyrose'
             }`}
           >
-            WEB STUDIO
+            TECH STUDIOS
           </span>
         </div>
       )}

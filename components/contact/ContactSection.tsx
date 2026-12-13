@@ -87,7 +87,7 @@ export function ContactSection() {
     e.preventDefault();
     setSubmitted(true);
 
-    const message = `Hello Sumya Web Studio! I would like to inquire about a project:\n\n` +
+    const message = `Hello Sumya Tech Studios! I would like to inquire about a project:\n\n` +
       `• Name: ${formData.name}\n` +
       `• Company: ${formData.company || 'N/A'}\n` +
       `• Service: ${formData.serviceType || 'General Inquiry'}\n` +
@@ -158,7 +158,7 @@ export function ContactSection() {
           <div className="space-y-4 pt-2">
             {/* Card 1: Email */}
             <a
-              href="mailto:sumyawebstudio@gmail.com"
+              href="mailto:info@sumyatechstudios.in"
               className="flex items-center justify-between p-4.5 rounded-none bg-white/90 dark:bg-[#130E26]/90 border border-purple-900/10 dark:border-purple-500/20 shadow-sm hover:shadow-xl hover:border-purple-500/50 hover:-translate-y-0.5 transition-all duration-300 group"
             >
               <div className="flex items-center gap-4">
@@ -170,7 +170,7 @@ export function ContactSection() {
                     EMAIL US
                   </span>
                   <span className="text-xs md:text-sm font-bold text-purple-950 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                    sumyawebstudio@gmail.com
+                    info@sumyatechstudios.in
                   </span>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export function ContactSection() {
                     LINKEDIN
                   </span>
                   <span className="text-xs md:text-sm font-bold text-purple-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    Sumya Web Studio
+                    Sumya Tech Studios
                   </span>
                 </div>
               </div>
@@ -264,7 +264,7 @@ export function ContactSection() {
                 </div>
                 <h3 className="font-serif text-3xl font-bold text-purple-950 dark:text-white">Project Inquiry Received!</h3>
                 <p className="text-purple-900/80 dark:text-zinc-300 text-sm max-w-md mx-auto font-medium">
-                  Thank you for reaching out to Sumya Web Studio. Our technical team will review your project details and reply within 24 hours.
+                  Thank you for reaching out to Sumya Tech Studios. Our technical team will review your project details and reply within 24 hours.
                 </p>
               </div>
             ) : (

@@ -18,7 +18,7 @@ const faqData: FAQItem[] = [
   },
   {
     category: 'Capabilities',
-    question: 'What types of digital products does Sumya Web Studio build?',
+    question: 'What types of digital products does Sumya Tech Studios build?',
     answer:
       'We engineer high-performance Next.js websites, executive & personal brand portfolios, 3D WebGL interactive showcases, AI chatbots & automation solutions, custom SaaS software platforms, and high-conversion e-commerce storefronts.',
   },

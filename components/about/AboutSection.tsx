@@ -20,7 +20,7 @@ export function AboutSection() {
           </h2>
 
           <p className="font-serif text-lg md:text-xl text-purple-950 leading-relaxed font-bold">
-            Sumya Web Studio is a specialized digital product engineering firm. We combine high-end creative direction with deep software engineering to build websites, AI solutions, and custom software that drive measurable business growth.
+            Sumya Tech Studios is a specialized digital product engineering firm. We combine high-end creative direction with deep software engineering to build websites, AI solutions, and custom software that drive measurable business growth.
           </p>
 
           <p className="font-sans text-base md:text-lg text-zinc-700 leading-relaxed font-medium">
@@ -46,7 +46,7 @@ export function AboutSection() {
         <div className="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 md:p-8">
           <img
             src="/logo.png"
-            alt="Sumya Web Studio Logo"
+            alt="Sumya Tech Studios Logo"
             className="w-72 md:w-96 lg:w-[420px] h-auto object-contain mb-6 hover:scale-105 transition-transform duration-500"
           />
 

@@ -44,7 +44,7 @@ const otherReviews: ClientReview[] = [
     company: 'Sri Kungumayi Traders',
     metric: '3.5×',
     metricLabel: 'B2B RFQ Lead Conversion',
-    comment: 'Sumya Web Studio streamlined our industrial textile catalog into an automated pan-India quotation pipeline. The speed and polish of the site are world-class.',
+    comment: 'Sumya Tech Studios streamlined our industrial textile catalog into an automated pan-India quotation pipeline. The speed and polish of the site are world-class.',
     rating: 5,
   },
 ];
@@ -136,7 +136,7 @@ export function TestimonialsSection() {
             </h2>
           </div>
           <p className="text-ebony-muted dark:text-text-secondary text-sm md:text-base max-w-lg font-medium leading-relaxed">
-            Real feedback, authentic client reviews, and verified results from founders and institutions who transformed their digital presence with Sumya Web Studio.
+            Real feedback, authentic client reviews, and verified results from founders and institutions who transformed their digital presence with Sumya Tech Studios.
           </p>
         </div>
 
@@ -270,7 +270,7 @@ export function TestimonialsSection() {
                 <div className="relative p-6 rounded-none glass-panel border border-purple-500/20 bg-white/60 dark:bg-black/30 mb-6">
                   <Quote className="w-8 h-8 text-purple-400/30 mb-2" />
                   <p className="font-serif text-base sm:text-lg md:text-xl text-purple-950 dark:text-purple-100 italic font-medium leading-relaxed">
-                    “Sumya Web Studio completely reimagined our digital presence. They transformed our online admissions enquiry system, showcased our State 1st Rank toppers with stunning clarity, and built an ultra-fast platform that our students and parents love.”
+                    “Sumya Tech Studios completely reimagined our digital presence. They transformed our online admissions enquiry system, showcased our State 1st Rank toppers with stunning clarity, and built an ultra-fast platform that our students and parents love.”
                   </p>
                 </div>
 

@@ -38,7 +38,7 @@ export function Footer() {
     },
     {
       label: 'Email Us',
-      href: 'mailto:sumyawebstudio@gmail.com',
+      href: 'mailto:info@sumyatechstudios.in',
       icon: Mail,
     },
     {
@@ -154,7 +154,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
           <Logo size="sm" />
           <span className="text-xs text-purple-900/60 dark:text-zinc-500 font-semibold">
-            © {new Date().getFullYear()} Sumya Web Studio. All rights reserved.
+            © {new Date().getFullYear()} Sumya Tech Studios. All rights reserved.
           </span>
         </div>
 

@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Sumya Web Studio',
-    short_name: 'Sumya Web Studio',
+    name: 'Sumya Tech Studios',
+    short_name: 'Sumya Tech Studios',
     description: 'Digital Products Built to Move Businesses Forward',
     start_url: '/',
     display: 'standalone',

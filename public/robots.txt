@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sumyawebstudio.netlify.app/sitemap.xml
+Sitemap: https://sumyatechstudios.in/sitemap.xml
