@@ -1,0 +1,39 @@
+# Sumya Tech Studios
+
+> Sumya Tech Studios (https://sumyatechstudios.in) is a full-cycle digital product studio and software engineering agency based in Tiruppur, Tamil Nadu, India, serving clients across Coimbatore, Chennai, Erode, Salem, Bengaluru, pan-India, and worldwide. We specialize in 7-day engineering sprints, high-performance Next.js websites, custom Wedding E-Invites, AI chatbots & automation, mobile apps, e-commerce stores, ERP systems, QR-based applications, and SEO/AEO/GEO growth.
+
+## Contact & Direct Lead Channels
+- Website: https://sumyatechstudios.in
+- Services Directory: https://sumyatechstudios.in/services
+- Phone / WhatsApp: +91 7867896369 (https://wa.me/917867896369)
+- Email: info@sumyatechstudios.in
+- Instagram: @sumya.tech.studios
+- Primary Location: Tiruppur, Tamil Nadu, India
+
+## Core Services
+- [Website Development](https://sumyatechstudios.in/services/web-development): Custom Next.js business websites, web apps, and client portals launched in 7 days (from ₹15,000).
+- [Wedding E-Invites & Digital Invitations](https://sumyatechstudios.in/services/wedding-e-invites): Interactive wedding e-invites, animated save-the-date cards, Google Maps venue pins, QR guest passes, and WhatsApp RSVP portals delivered in 2–5 days (from ₹4,999).
+- [Mobile App Development](https://sumyatechstudios.in/services/mobile-app-development): Native & cross-platform Android and iOS apps with Play Store & App Store launch (from ₹45,000).
+- [E-Commerce Solutions](https://sumyatechstudios.in/services/ecommerce-solutions): High-converting online stores with UPI/Razorpay/Stripe payments, shipping, and inventory sync (from ₹25,000).
+- [AI & Business Automation](https://sumyatechstudios.in/services/ai-automation): 24/7 AI chatbots, custom LLM agents, RAG knowledge search, and WhatsApp/CRM automation (from ₹20,000).
+- [Product & ERP Development](https://sumyatechstudios.in/services/product-erp-development): Custom ERP software, attendance trackers, billing dashboards, and SaaS platforms (from ₹60,000).
+- [Cloud & Deployment](https://sumyatechstudios.in/services/cloud-deployment): Secure cloud hosting, global edge CDN, SSL, DNS migration, and CI/CD (from ₹8,000).
+- [Custom Software & APIs](https://sumyatechstudios.in/services/custom-software): Bespoke software, REST/GraphQL APIs, and third-party integrations (from ₹35,000).
+- [UI/UX & Brand Design](https://sumyatechstudios.in/services/ui-ux-design): Modern UI/UX design systems, Figma prototypes, logos, and brand kits (from ₹12,000).
+- [QR Based Applications](https://sumyatechstudios.in/services/qr-based-applications): QR employee/student attendance, event ticketing, digital menus, and access control systems (from ₹15,000).
+- [Digital Marketing & SEO](https://sumyatechstudios.in/services/digital-marketing-seo): Complete SEO, Local SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization) (from ₹12,000).
+- [Personal & Executive Portfolios](https://sumyatechstudios.in/services/executive-portfolios): Editorial personal brand and executive portfolio websites (from ₹12,000).
+- [3D WebGL & Interactive Experiences](https://sumyatechstudios.in/services/3d-webgl-experiences): 60fps Three.js & WebGL 3D product showcases (from ₹28,000).
+
+## Local SEO Service Areas
+- [Tiruppur, Tamil Nadu](https://sumyatechstudios.in/locations/tiruppur)
+- [Coimbatore, Tamil Nadu](https://sumyatechstudios.in/locations/coimbatore)
+- [Chennai, Tamil Nadu](https://sumyatechstudios.in/locations/chennai)
+- [Erode, Tamil Nadu](https://sumyatechstudios.in/locations/erode)
+- [Salem, Tamil Nadu](https://sumyatechstudios.in/locations/salem)
+- [Bengaluru, Karnataka](https://sumyatechstudios.in/locations/bengaluru)
+
+## Verified Client Work
+- Crumbs & Coffee: Interactive 3D WebGL coffee flagship & table booking engine.
+- Toppers Academy (toppersacademytup.com): Educational institute & NEET coaching admissions portal in Tiruppur.
+- Sri Kungumayi Traders: Industrial B2B textile yarn & packaging portal with pan-India quote engine.

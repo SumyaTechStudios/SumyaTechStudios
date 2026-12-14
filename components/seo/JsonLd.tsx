@@ -1,85 +1,87 @@
 'use client';
 
+import { GLOBAL_FAQS, SERVICES_SEO, SITE_CONFIG } from '@/lib/seo-config';
+
 export function JsonLd() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in';
+  const baseUrl = SITE_CONFIG.url;
 
   const organizationSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': `${baseUrl}/#organization`,
-    name: 'Sumya Tech Studios',
-    alternateName: ['STS', 'Sumya Tech Studios Digital Agency'],
+    name: SITE_CONFIG.name,
+    alternateName: ['STS', 'Sumya Web Studio', 'Sumya Tech Studios Digital Agency'],
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/logo.png`,
     description:
-      'Sumya Tech Studios designs and engineers high-performance 3D WebGL websites, AI solutions, web applications, custom software, and executive portfolios built to move businesses forward in 7-day engineering sprints.',
-    telephone: '+91 7867896369',
-    email: 'info@sumyatechstudios.in',
-    priceRange: '₹10,000 - ₹3,00,000+',
+      'Sumya Tech Studios designs and engineers high-performance Next.js websites, custom Wedding E-Invites, mobile apps, e-commerce stores, AI chatbots, ERP software, QR applications, cloud deployments, and SEO/AEO/GEO growth solutions.',
+    telephone: SITE_CONFIG.phone,
+    email: SITE_CONFIG.email,
+    priceRange: SITE_CONFIG.priceRange,
     address: {
       '@type': 'PostalAddress',
-      addressCountry: 'IN',
+      addressLocality: SITE_CONFIG.primaryLocation.city,
+      addressRegion: SITE_CONFIG.primaryLocation.state,
+      postalCode: SITE_CONFIG.primaryLocation.postalCode,
+      addressCountry: SITE_CONFIG.primaryLocation.country,
     },
-    sameAs: [
-      'https://www.instagram.com/sumya.web.studio?igsi=ejlhYzg2dWliaDh4&utm_source=qr',
-      'https://www.linkedin.com/in/kungumapriyaa-m/?skipRedirect=true',
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: SITE_CONFIG.primaryLocation.latitude,
+      longitude: SITE_CONFIG.primaryLocation.longitude,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '21:00',
+      },
     ],
+    areaServed: SITE_CONFIG.serviceAreas.map((area) => ({
+      '@type': 'Place',
+      name: area,
+    })),
+    sameAs: [SITE_CONFIG.socials.instagram, SITE_CONFIG.socials.linkedin],
+    founder: {
+      '@type': 'Person',
+      '@id': `${baseUrl}/#founder`,
+      name: 'Kungumapriyaa M',
+      jobTitle: 'Founder & Lead Software Architect',
+      url: baseUrl,
+      sameAs: ['https://www.linkedin.com/in/kungumapriyaa-m/'],
+      worksFor: {
+        '@id': `${baseUrl}/#organization`,
+      },
+    },
     knowsAbout: [
-      'Web Development',
-      'Next.js Full-Stack Engineering',
-      '3D WebGL & Three.js Architecture',
-      'AI Agent & Business Automation',
-      'Executive Brand Portfolios',
-      'Custom SaaS & Web Applications',
+      'Website Development',
+      'Wedding E-Invites & Digital Wedding Invitations',
+      'Mobile App Development (Android & iOS)',
+      'E-Commerce Storefronts',
+      'AI Agents, Chatbots & LLM Automation',
+      'ERP & Attendance Tracker Software',
+      'Cloud & DevOps Deployment',
+      'Custom Software & APIs',
       'UI/UX System Design',
-      'Sub-second Performance Optimization',
+      'QR Based Attendance & Ticketing Applications',
+      'SEO, Local SEO, AEO & GEO Optimization',
+      '3D WebGL & Three.js Architecture',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Digital Products & Software Engineering Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Website Development',
-            description: 'High-performance Next.js websites engineered for sub-second load speeds and maximum conversion.',
-          },
+      name: 'Sumya Tech Studios Complete Digital Services',
+      itemListElement: SERVICES_SEO.map((service) => ({
+        '@type': 'Offer',
+        url: `${baseUrl}/services/${service.slug}`,
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.directAnswer,
+          url: `${baseUrl}/services/${service.slug}`,
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Personal & Executive Portfolios',
-            description: 'Awwwards-grade personal & executive portfolio websites crafted to build authority and secure clients.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'AI Solutions & Automation',
-            description: 'Intelligent 24/7 AI customer assistants, automated lead support, and custom RAG knowledge search.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Custom Software & SaaS Applications',
-            description: 'Scalable cloud web applications, secure client portals, and automated business workflows.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: '3D WebGL & Interactive Experience',
-            description: 'Immersive spatial Three.js product visualizers and 60fps WebGL interactive canvases.',
-          },
-        },
-      ],
+      })),
     },
   };
 
@@ -88,50 +90,28 @@ export function JsonLd() {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
-    name: 'Sumya Tech Studios',
-    description: 'Digital Products Built to Move Businesses Forward',
+    name: SITE_CONFIG.name,
+    description: SITE_CONFIG.tagline,
     publisher: {
       '@id': `${baseUrl}/#organization`,
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'h2', '#faq'],
     },
   };
 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What is Sumya Tech Studios?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sumya Tech Studios is a premium digital product studio specializing in high-performance Next.js websites, 3D WebGL interactive experiences, AI solutions, custom software, and executive portfolios built to move ambitious businesses forward.',
-        },
+    mainEntity: GLOBAL_FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
       },
-      {
-        '@type': 'Question',
-        name: 'How fast can Sumya Tech Studios launch a digital product?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sumya Tech Studios offers a signature 7-Day Engineering Sprint model that guarantees rapid launch predictability: Day 1 Blueprinting, Day 2 UI/UX, Days 3-4 Full-Stack Build, Days 5-6 QA & Lighthouse 90+ Optimization, and Day 7 Global Edge Deployment.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What services does Sumya Tech Studios provide?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sumya Tech Studios provides Website Development, Executive & Personal Portfolios, AI Solutions & Chatbots, Custom Software & SaaS Applications, UI/UX Design, Business Automation, E-Commerce Storefronts, and 3D WebGL Interactive Experiences.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How can I start a project with Sumya Tech Studios?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'You can submit a project inquiry via the website contact form, email info@sumyatechstudios.in, or call/WhatsApp +91 7867896369 directly.',
-        },
-      },
-    ],
+    })),
   };
 
   return (

@@ -114,16 +114,17 @@ export function ContactSection() {
 
   const serviceOptions = [
     'Website Development',
+    'Wedding E-Invites & Digital Invitations',
     'Personal & Executive Portfolios',
-    'Web Applications',
-    'AI Solutions',
-    'Custom Software & ERP Systems',
-    'UI/UX Design',
-    'Business Automation',
-    'E-Commerce & Storefronts',
-    '3D WebGL & Interactive',
     'Mobile App Development',
-    'Brand Strategy & Identity',
+    'E-Commerce & Storefronts',
+    'AI Solutions & Automation',
+    'Custom Software & ERP Systems',
+    'QR Based Applications',
+    'Cloud & Deployment',
+    'UI/UX & Brand Design',
+    '3D WebGL & Interactive',
+    'Digital Marketing & SEO / Local SEO',
   ];
 
   const budgetOptions = [

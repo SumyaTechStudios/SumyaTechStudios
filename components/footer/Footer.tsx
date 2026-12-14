@@ -10,24 +10,29 @@ export function Footer() {
   };
 
   const productLinks = [
-    { label: 'Web Development', href: '#services' },
-    { label: 'Executive Portfolios', href: '#work' },
-    { label: 'AI & Automation', href: '#services' },
-    { label: 'Custom Software', href: '#services' },
+    { label: 'All Services Directory', href: '/services' },
+    { label: 'Web Development', href: '/services/web-development' },
+    { label: 'Wedding E-Invites', href: '/services/wedding-e-invites' },
+    { label: 'AI & Automation', href: '/services/ai-automation' },
+    { label: 'QR Based Apps', href: '/services/qr-based-applications' },
   ];
 
   const companyLinks = [
-    { label: 'About Us', href: '#about' },
-    { label: 'Process', href: '#process' },
-    { label: 'Privacy Policy', href: '#hero' },
-    { label: 'Terms of Services', href: '#hero' },
+    { label: 'About Us', href: '/#about' },
+    { label: 'Process', href: '/#process' },
+    { label: 'Tiruppur Studio', href: '/locations/tiruppur' },
+    { label: 'Coimbatore Studio', href: '/locations/coimbatore' },
+    { label: 'Chennai Studio', href: '/locations/chennai' },
+    { label: 'Erode, Salem & Bengaluru', href: '/locations/erode' },
   ];
 
   const resourceLinks = [
-    { label: 'Selected Showcase', href: '#work' },
-    { label: 'Product Evolution', href: '#idea-to-impact' },
-    { label: 'Capabilities Matrix', href: '#services' },
-    { label: 'Start a Project', href: '#contact' },
+    { label: 'Selected Showcase', href: '/#work' },
+    { label: 'SEO & Local SEO', href: '/services/digital-marketing-seo' },
+    { label: 'E-Commerce Stores', href: '/services/ecommerce-solutions' },
+    { label: 'Salem Hub', href: '/locations/salem' },
+    { label: 'Bengaluru Hub', href: '/locations/bengaluru' },
+    { label: 'Start a Project', href: '/#contact' },
   ];
 
   const socialLinks = [

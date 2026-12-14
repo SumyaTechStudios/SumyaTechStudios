@@ -1,11 +1,13 @@
 'use client';
 
 import { useRef } from 'react';
-import { Globe, Briefcase, Cpu, Code2, Layout, Zap, ArrowUpRight, CheckCircle2, ShoppingBag, Sparkles, Smartphone, Palette, Building2, LineChart } from 'lucide-react';
+import Link from 'next/link';
+import { Globe, Briefcase, Cpu, Code2, Layout, Zap, ArrowUpRight, CheckCircle2, ShoppingBag, Sparkles, Smartphone, Palette, Building2, LineChart, Heart, QrCode, Cloud } from 'lucide-react';
 
 
 interface ServiceItem {
   id: string;
+  slug: string;
   number: string;
   title: string;
   description: string;
@@ -18,6 +20,7 @@ interface ServiceItem {
 const services: ServiceItem[] = [
   {
     id: 'web-dev',
+    slug: 'web-development',
     number: '01',
     title: 'WEBSITE DEVELOPMENT',
     description: 'High-performance websites engineered to captivate visitors, rank high, and maximize conversion rates.',
@@ -27,8 +30,20 @@ const services: ServiceItem[] = [
     gradient: 'from-purple-500/10 via-pink-500/5 to-transparent',
   },
   {
-    id: 'portfolios',
+    id: 'wedding-e-invites',
+    slug: 'wedding-e-invites',
     number: '02',
+    title: 'WEDDING E-INVITES',
+    description: 'Bespoke interactive digital wedding invitations, animated save-the-date cards, Google Maps venue pins, and WhatsApp RSVP portals.',
+    icon: <Heart className="w-7 h-7 text-rose-600 dark:text-rose-300" />,
+    tags: ['Interactive E-Invites', 'WhatsApp RSVP', 'Google Maps Venue Pin', 'QR Guest Passes', '2–5 Day Delivery'],
+    highlights: ['Custom royal & modern themes', 'One-tap WhatsApp & Maps sharing', 'Delivered in 2 to 5 days'],
+    gradient: 'from-rose-500/10 via-pink-500/5 to-transparent',
+  },
+  {
+    id: 'portfolios',
+    slug: 'executive-portfolios',
+    number: '03',
     title: 'PORTFOLIO DEVELOPMENT',
     description: 'High-impact personal & executive portfolio websites crafted to build authority, showcase achievements, and secure deals.',
     icon: <Briefcase className="w-7 h-7 text-pink-600 dark:text-pink-300" />,
@@ -38,7 +53,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'ai-solutions',
-    number: '03',
+    slug: 'ai-automation',
+    number: '04',
     title: 'AI SOLUTIONS',
     description: 'Intelligent AI agents and custom RAG systems that automate complex business tasks and unlock growth.',
     icon: <Cpu className="w-7 h-7 text-indigo-600 dark:text-indigo-300" />,
@@ -48,7 +64,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'custom-software',
-    number: '04',
+    slug: 'custom-software',
+    number: '05',
     title: 'CUSTOM SOFTWARE',
     description: 'Scalable SaaS platforms and custom web applications tailored around your company’s unique workflow.',
     icon: <Code2 className="w-7 h-7 text-purple-600 dark:text-purple-300" />,
@@ -58,7 +75,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'ui-ux',
-    number: '05',
+    slug: 'ui-ux-design',
+    number: '06',
     title: 'UI/UX DESIGN',
     description: 'User-centered product design that turns complex software features into simple, intuitive user journeys.',
     icon: <Layout className="w-7 h-7 text-emerald-600 dark:text-emerald-300" />,
@@ -68,7 +86,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'automation',
-    number: '06',
+    slug: 'ai-automation',
+    number: '07',
     title: 'BUSINESS AUTOMATION',
     description: 'Connect your favorite tools, eliminate repetitive manual data entry, and accelerate operational output.',
     icon: <Zap className="w-7 h-7 text-amber-600 dark:text-amber-300" />,
@@ -78,7 +97,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'ecommerce',
-    number: '07',
+    slug: 'ecommerce-solutions',
+    number: '08',
     title: 'E-COMMERCE & STOREFRONTS',
     description: 'High-converting custom online stores with 3D product visualizers, instant checkout, and automated inventory sync.',
     icon: <ShoppingBag className="w-7 h-7 text-violet-600 dark:text-violet-300" />,
@@ -88,7 +108,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'webgl-3d',
-    number: '08',
+    slug: '3d-webgl-experiences',
+    number: '09',
     title: '3D WEBGL & INTERACTIVE',
     description: 'Immersive Three.js & WebGL spatial experiences that captivate users with 3D interactive models and Awwwards-grade graphics.',
     icon: <Sparkles className="w-7 h-7 text-cyan-600 dark:text-cyan-300" />,
@@ -98,7 +119,8 @@ const services: ServiceItem[] = [
   },
   {
     id: 'mobile-apps',
-    number: '09',
+    slug: 'mobile-app-development',
+    number: '10',
     title: 'MOBILE APP DEVELOPMENT',
     description: 'Native iOS and Android mobile applications engineered for high performance, fluid gesture controls, and offline readiness.',
     icon: <Smartphone className="w-7 h-7 text-fuchsia-600 dark:text-fuchsia-300" />,
@@ -107,18 +129,31 @@ const services: ServiceItem[] = [
     gradient: 'from-fuchsia-500/10 via-pink-500/5 to-transparent',
   },
   {
-    id: 'brand-strategy',
-    number: '10',
-    title: 'BRAND STRATEGY & IDENTITY',
-    description: 'Comprehensive brand identity design, logo systems, typography guidelines, and digital brand collateral built for authority.',
-    icon: <Palette className="w-7 h-7 text-rose-600 dark:text-rose-300" />,
-    tags: ['Custom Logo & Icon Kit', 'Brand Color & Typography', 'Social Media Kits', 'Brand Guidelines'],
-    highlights: ['Cohesive premium brand system', 'Vector logo & icon asset kits', 'Scalable design guidelines'],
-    gradient: 'from-rose-500/10 via-amber-500/5 to-transparent',
+    id: 'qr-applications',
+    slug: 'qr-based-applications',
+    number: '11',
+    title: 'QR BASED APPLICATIONS',
+    description: 'Smart QR attendance trackers, event ticketing, digital menus, and contactless access control web systems.',
+    icon: <QrCode className="w-7 h-7 text-purple-600 dark:text-purple-300" />,
+    tags: ['QR Attendance Tracker', 'Event & Wedding Ticketing', 'Digital Menus', 'Access Control'],
+    highlights: ['Works on any smartphone browser', 'Real-time scan & check-in logs', 'Anti-duplicate ticket security'],
+    gradient: 'from-purple-500/10 via-indigo-500/5 to-transparent',
+  },
+  {
+    id: 'cloud-deployment',
+    slug: 'cloud-deployment',
+    number: '12',
+    title: 'CLOUD & DEPLOYMENT',
+    description: 'Secure, scalable cloud infrastructure, global edge CDN hosting, SSL, DNS migration, and automated CI/CD.',
+    icon: <Cloud className="w-7 h-7 text-sky-600 dark:text-sky-300" />,
+    tags: ['Global Edge CDN', 'SSL & Domain Security', 'Zero-Downtime Migration', 'Automated Backups'],
+    highlights: ['99.9% uptime architecture', 'Sub-second global edge caching', 'Automated CI/CD pipelines'],
+    gradient: 'from-sky-500/10 via-blue-500/5 to-transparent',
   },
   {
     id: 'erp-systems',
-    number: '11',
+    slug: 'product-erp-development',
+    number: '13',
     title: 'ERP & ENTERPRISE SYSTEMS',
     description: 'Custom Enterprise Resource Planning (ERP) software connecting inventory, financial ledgers, HR, supply chain, and operations into a single real-time dashboard.',
     icon: <Building2 className="w-7 h-7 text-blue-600 dark:text-blue-300" />,
@@ -128,12 +163,13 @@ const services: ServiceItem[] = [
   },
   {
     id: 'digital-marketing-seo',
-    number: '12',
+    slug: 'digital-marketing-seo',
+    number: '14',
     title: 'DIGITAL MARKETING & SEO',
-    description: 'Data-driven Search Engine Optimization (SEO), conversion rate optimization, and growth strategy engineered to rank high and maximize organic revenue.',
+    description: 'Data-driven Search Engine Optimization (SEO), Local SEO, AEO, GEO, and conversion rate optimization to rank #1.',
     icon: <LineChart className="w-7 h-7 text-emerald-600 dark:text-emerald-300" />,
-    tags: ['SEO & Search Engine Ranking', 'Conversion Rate Optimization', 'Organic Lead Pipeline', 'Performance Analytics', 'Growth Marketing Strategy'],
-    highlights: ['Top Search Engine ranking strategy', 'Data-driven conversion optimization', 'Real-time performance analytics & insights'],
+    tags: ['SEO & #1 Google Ranking', 'Local SEO & Maps', 'AEO & GEO AI Search', 'Organic Lead Pipeline'],
+    highlights: ['Top Search Engine & Maps ranking', 'AI Answer Engine (AEO/GEO) ready', 'Real-time conversion analytics'],
     gradient: 'from-emerald-500/10 via-teal-500/5 to-transparent',
   },
 ];
@@ -225,14 +261,20 @@ export function ServicesSection() {
               </div>
 
               {/* Bottom Action Button */}
-              <div className="relative z-10 pt-6 mt-6">
+              <div className="relative z-10 pt-6 mt-6 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={() => handleInquiry(service.title)}
-                  className="w-full py-3.5 px-6 rounded-none bg-[#3B0764] dark:bg-purple-600 hover:bg-purple-950 dark:hover:bg-purple-700 text-white flex items-center justify-between text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-md group/btn hover:shadow-xl hover:shadow-purple-900/20 cursor-pointer"
+                  className="flex-1 py-3.5 px-6 rounded-none bg-[#3B0764] dark:bg-purple-600 hover:bg-purple-950 dark:hover:bg-purple-700 text-white flex items-center justify-between text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-md group/btn hover:shadow-xl hover:shadow-purple-900/20 cursor-pointer"
                 >
                   <span>Start {service.title}</span>
                   <ArrowUpRight className="w-4 h-4 text-pink-300 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
                 </button>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="py-3.5 px-5 rounded-none border border-purple-900/20 dark:border-purple-400/30 hover:border-purple-600 text-purple-950 dark:text-purple-200 flex items-center justify-center text-xs font-bold tracking-widest uppercase transition-colors"
+                >
+                  Details
+                </Link>
               </div>
             </div>
           ))}

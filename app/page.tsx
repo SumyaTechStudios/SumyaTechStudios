@@ -1,6 +1,4 @@
-'use client';
-
-import { useSmoothScroll } from '@/hooks/useSmoothScroll';
+import { SmoothScrollWrapper } from '@/components/animations/SmoothScrollWrapper';
 import { HeroSection } from '@/components/hero/HeroSection';
 import { ServicesSection } from '@/components/services/ServicesSection';
 import { TestimonialsSection } from '@/components/testimonials/TestimonialsSection';
@@ -15,10 +13,9 @@ import { FAQSection } from '@/components/faq/FAQSection';
 import { BotanicalFlourish } from '@/components/botanical/BotanicalFlourish';
 
 export default function Home() {
-  useSmoothScroll();
-
   return (
     <div className="relative w-full overflow-hidden bg-white dark:bg-[#0A0810] text-ebony dark:text-silk-100 transition-colors duration-500">
+      <SmoothScrollWrapper />
       <HeroSection />
       <BotanicalFlourish variant="divider" />
       <ServicesSection />

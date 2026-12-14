@@ -263,6 +263,8 @@ export default function RadialOrbitalTimeline({
             <img
               src="/logo.png"
               alt="Sumya Tech Studios Logo"
+              width={270}
+              height={270}
               loading="eager"
               // @ts-ignore
               fetchPriority="high"

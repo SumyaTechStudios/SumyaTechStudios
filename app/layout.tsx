@@ -36,21 +36,29 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
+    default: 'Sumya Tech Studios | Website Development, Wedding E-Invites, AI & Software Studio India',
     template: '%s | Sumya Tech Studios',
   },
   description:
-    'Sumya Tech Studios designs and engineers high-performance Next.js websites, 3D WebGL experiences, AI solutions, web applications, custom software, and executive portfolios in 7-day engineering sprints.',
+    'Sumya Tech Studios designs and engineers high-performance Next.js websites, custom Wedding E-Invites, mobile apps, e-commerce stores, AI chatbots, ERP software, QR applications & Local SEO in Tiruppur, Coimbatore, Chennai, Tamil Nadu & India.',
   keywords: [
     'Sumya Tech Studios',
-    'Web Development Studio India',
+    'Website Development Company India',
+    'Web Development Tiruppur',
+    'Web Design Coimbatore',
+    'Website Development Chennai',
+    'Wedding E-Invites India',
+    'Digital Wedding Invitation Website',
+    'QR Based Applications Attendance Ticketing',
+    'Mobile App Development Android iOS',
+    'E-Commerce Website Development India',
+    'AI Agents & Chatbots Automation',
+    'Custom Software & ERP Systems',
+    'Cloud Deployment & DevOps',
+    'UI/UX Design Studio Tamil Nadu',
+    'Local SEO AEO GEO Agency India',
     '3D WebGL Website Design',
     'Executive Brand Portfolios',
-    'AI Agents & Solutions',
-    'Custom SaaS Software',
-    'Next.js Engineering Agency',
-    'UI/UX System Design',
-    'Business Automation',
     '7 Day Website Sprint',
   ],
   authors: [{ name: 'Sumya Tech Studios', url: baseUrl }],
@@ -64,15 +72,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: baseUrl,
   },
+  other: {
+    'geo.region': 'IN-TN',
+    'geo.placename': 'Tiruppur, Tamil Nadu, India',
+    'geo.position': '11.1085;77.3411',
+    ICBM: '11.1085, 77.3411',
+  },
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
     apple: '/logo.png',
   },
   openGraph: {
-    title: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
+    title: 'Sumya Tech Studios | Website Development, Wedding E-Invites, AI & Software Studio',
     description:
-      'High-performance Next.js websites, 3D WebGL experiences, AI solutions, custom software, and executive portfolios engineered for ambitious companies.',
+      'High-performance Next.js websites, custom Wedding E-Invites, mobile apps, AI solutions, ERP software, QR systems & SEO engineered in 7-day sprints.',
     url: baseUrl,
     siteName: 'Sumya Tech Studios',
     images: [
@@ -83,14 +97,14 @@ export const metadata: Metadata = {
         alt: 'Sumya Tech Studios Logo Mark',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sumya Tech Studios | Digital Products Built to Move Businesses Forward',
+    title: 'Sumya Tech Studios | Website Development, Wedding E-Invites & AI Studio',
     description:
-      'High-performance Next.js websites, 3D WebGL experiences, AI solutions, custom software, and executive portfolios.',
+      'Next.js websites, Wedding E-Invites, mobile apps, AI solutions, custom ERP software & Local SEO.',
     images: [`${baseUrl}/logo.png`],
   },
   robots: {

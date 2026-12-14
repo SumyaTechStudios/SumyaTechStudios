@@ -18,5 +18,11 @@
 /*.jpg
   Cache-Control: public, max-age=31536000, immutable
 
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.avif
+  Cache-Control: public, max-age=31536000, immutable
+
 /*.ico
   Cache-Control: public, max-age=31536000, immutable

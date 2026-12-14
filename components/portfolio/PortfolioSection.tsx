@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { CaseStudyModal, ProjectData } from './CaseStudyModal';
 import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
 
@@ -85,11 +86,12 @@ export function PortfolioSection() {
           >
             {/* Image Showcase (Left side on desktop) */}
             <div className="w-full lg:w-1/2 rounded-none overflow-hidden relative border border-purple-900/10 dark:border-purple-500/20 bg-[#090613] group/img flex-shrink-0 p-2 flex items-center justify-center min-h-[260px] md:min-h-[340px]">
-              <img
+              <Image
                 src={project.image}
-                alt={project.name}
+                alt={`${project.name} — ${project.category} built by Sumya Tech Studios`}
+                width={800}
+                height={500}
                 loading="lazy"
-                decoding="async"
                 className="w-full h-auto max-h-[380px] object-contain rounded-none group-hover:scale-105 transition-transform duration-500"
               />
 

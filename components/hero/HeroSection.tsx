@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMagneticButton } from '@/hooks/useMagneticButton';
@@ -189,13 +190,12 @@ export function HeroSection() {
                 title="Visit Toppers Academy"
                 className="h-16 sm:h-20 md:h-22 px-5 py-3 bg-white dark:bg-white/5 border border-purple-900/15 dark:border-white/10 shadow-sm hover:shadow-md hover:border-purple-500/50 transition-all hover:scale-105 cursor-pointer flex items-center justify-center"
               >
-                <img
+                <Image
                   src="/images/clients/toppers-academy.png"
-                  alt="Toppers Academy"
-                  loading="eager"
-                  // @ts-ignore
-                  fetchPriority="high"
-                  decoding="async"
+                  alt="Toppers Academy Tiruppur — Client of Sumya Tech Studios"
+                  width={160}
+                  height={64}
+                  priority
                   className="h-12 sm:h-16 md:h-18 w-auto object-contain"
                 />
               </a>
@@ -208,13 +208,12 @@ export function HeroSection() {
                 title="Visit Sri Kungumayi Traders"
                 className="h-16 sm:h-20 md:h-22 px-5 py-3 bg-white dark:bg-white/5 border border-purple-900/15 dark:border-white/10 shadow-sm hover:shadow-md hover:border-purple-500/50 transition-all hover:scale-105 cursor-pointer flex items-center justify-center"
               >
-                <img
+                <Image
                   src="/images/clients/sri-kungumayi.png"
-                  alt="Sri Kungumayi Traders"
-                  loading="eager"
-                  // @ts-ignore
-                  fetchPriority="high"
-                  decoding="async"
+                  alt="Sri Kungumayi Traders B2B Textile Portal — Client of Sumya Tech Studios"
+                  width={160}
+                  height={64}
+                  priority
                   className="h-12 sm:h-16 md:h-18 w-auto object-contain"
                 />
               </a>
@@ -227,13 +226,12 @@ export function HeroSection() {
                 title="Visit Crumbs & Coffee"
                 className="h-16 sm:h-20 md:h-22 px-5 py-3 bg-white dark:bg-white/5 border border-purple-900/15 dark:border-white/10 shadow-sm hover:shadow-md hover:border-purple-500/50 transition-all hover:scale-105 cursor-pointer flex items-center justify-center"
               >
-                <img
+                <Image
                   src="/images/clients/cnc.png"
-                  alt="Crumbs & Coffee"
-                  loading="eager"
-                  // @ts-ignore
-                  fetchPriority="high"
-                  decoding="async"
+                  alt="Crumbs & Coffee 3D WebGL Website — Client of Sumya Tech Studios"
+                  width={160}
+                  height={64}
+                  priority
                   className="h-12 sm:h-16 md:h-18 w-auto object-contain"
                 />
               </a>

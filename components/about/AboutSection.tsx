@@ -1,6 +1,7 @@
 'use client';
 
-import { CheckCircle } from 'lucide-react';
+import Image from 'next/image';
+import { CheckCircle, Award, Linkedin } from 'lucide-react';
 
 export function AboutSection() {
   return (
@@ -44,15 +45,44 @@ export function AboutSection() {
 
         {/* Right Graphic Display - Big Logo & Quote */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 md:p-8">
-          <img
+          <Image
             src="/logo.png"
-            alt="Sumya Tech Studios Logo"
+            alt="Sumya Tech Studios — Digital Product, Web Development & Wedding E-Invites Studio Logo"
+            width={420}
+            height={420}
             className="w-72 md:w-96 lg:w-[420px] h-auto object-contain mb-6 hover:scale-105 transition-transform duration-500"
           />
 
-          <blockquote className="font-serif text-lg md:text-xl font-bold text-purple-950 leading-relaxed italic max-w-md">
+          <blockquote className="font-serif text-lg md:text-xl font-bold text-purple-950 leading-relaxed italic max-w-md mb-6">
             “Our support doesn’t start at launch or end at delivery. We stand beside you at every single stage of building your product, ensuring your vision succeeds.”
           </blockquote>
+
+          {/* Author / Founder Bio (E-E-A-T) */}
+          <div className="w-full max-w-md p-5 text-left border border-purple-900/15 bg-purple-50/40 dark:bg-white/5">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <div className="flex items-center gap-2">
+                <Award className="w-4 h-4 text-pink-600 flex-shrink-0" />
+                <span className="text-[11px] font-extrabold tracking-widest uppercase text-pink-600">
+                  FOUNDER &amp; LEAD ARCHITECT
+                </span>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/kungumapriyaa-m/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Kungumapriyaa M on LinkedIn"
+                className="text-purple-700 hover:text-purple-950 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </div>
+            <h3 className="font-serif text-lg font-bold text-purple-950 dark:text-white">
+              Kungumapriyaa M
+            </h3>
+            <p className="text-xs text-purple-900/80 dark:text-zinc-300 font-medium leading-relaxed mt-1">
+              Full-stack software architect &amp; product designer leading Sumya Tech Studios in Tiruppur, Tamil Nadu — specializing in Next.js, 3D WebGL, AI automation, custom ERP systems, and interactive Wedding E-Invites.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -2,45 +2,9 @@
 
 import { useState } from 'react';
 import { HelpCircle, ChevronDown, Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
+import { GLOBAL_FAQS } from '@/lib/seo-config';
 
-interface FAQItem {
-  question: string;
-  answer: string;
-  category: string;
-}
-
-const faqData: FAQItem[] = [
-  {
-    category: 'Engineering & Delivery',
-    question: 'What is the 7-Day Engineering Sprint model?',
-    answer:
-      'Our 7-Day Engineering Sprint is a structured production workflow engineered for speed and precision. We complete Discovery on Day 1, UI/UX Wireframing on Day 2, Full-Stack Build on Days 3-4, Lighthouse 90+ QA on Days 5-6, and Global Edge CDN Deployment on Day 7.',
-  },
-  {
-    category: 'Capabilities',
-    question: 'What types of digital products does Sumya Tech Studios build?',
-    answer:
-      'We engineer high-performance Next.js websites, executive & personal brand portfolios, 3D WebGL interactive showcases, AI chatbots & automation solutions, custom SaaS software platforms, and high-conversion e-commerce storefronts.',
-  },
-  {
-    category: 'Performance',
-    question: 'How do you ensure sub-second page performance and top SEO rankings?',
-    answer:
-      'We build exclusively with Next.js 14 Server-Side Rendering (SSR), static site generation (SSG), automated WebP/AVIF image optimization, code splitting, and global CDN edge distribution to achieve Google Lighthouse 90+ Web Vitals scores.',
-  },
-  {
-    category: 'AI & Automation',
-    question: 'How can AI solutions benefit my business?',
-    answer:
-      'Custom AI solutions (like 24/7 client support bots, automated lead qualification, and RAG knowledge engines) eliminate repetitive manual inquiries, reduce support costs, and capture client leads around the clock.',
-  },
-  {
-    category: 'Project Pricing & Process',
-    question: 'How do project inquiries, pricing, and onboarding work?',
-    answer:
-      'You can submit your project requirements via our contact form or call/WhatsApp +91 7867896369. We review your scope, outline a transparent 7-day engineering blueprint, and begin immediate discovery upon alignment.',
-  },
-];
+const faqData = GLOBAL_FAQS;
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

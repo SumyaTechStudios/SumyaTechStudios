@@ -4,6 +4,9 @@ const nextConfig = {
   swcMinify: true,
   compress: true,
   poweredByHeader: false,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei', 'gsap'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'gsap'],

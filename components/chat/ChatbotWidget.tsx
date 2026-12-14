@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { Bot, MessageSquare, X, Send, Sparkles, ArrowRight, ChevronRight, RefreshCw, CheckCircle2, Phone, Mail } from 'lucide-react';
 
 interface Message {
@@ -167,9 +168,11 @@ export function ChatbotWidget() {
                 <X className="w-6 h-6 text-pink-300 group-hover:rotate-90 transition-transform" />
               </div>
             ) : (
-              <img
+              <Image
                 src="/ai-robot-avatar.jpg"
-                alt="SUMYA AI Avatar"
+                alt="Sumya Tech Studios AI Assistant Avatar"
+                width={64}
+                height={64}
                 className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform"
               />
             )}
@@ -187,7 +190,7 @@ export function ChatbotWidget() {
           <div className="px-5 py-4 bg-gradient-to-r from-[#2A0548] via-[#3B0764] to-[#5B1390] text-white flex items-center justify-between border-b border-purple-500/20">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full border-2 border-purple-300/50 overflow-hidden bg-purple-900 flex-shrink-0 shadow-sm">
-                <img src="/ai-robot-avatar.jpg" alt="SUMYA AI" className="w-full h-full object-cover" />
+                <Image src="/ai-robot-avatar.jpg" alt="Sumya Tech Studios AI Assistant" width={40} height={40} className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="font-serif text-sm font-bold tracking-wide flex items-center gap-1.5">
