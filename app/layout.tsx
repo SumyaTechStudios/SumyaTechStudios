@@ -82,6 +82,7 @@ export const metadata: Metadata = {
     'geo.placename': 'Tiruppur, Tamil Nadu, India',
     'geo.position': '11.1085;77.3411',
     ICBM: '11.1085, 77.3411',
+    'p:domain_verify': '06ab6f7f814019dfc937a7b900ade96e',
   },
   icons: {
     icon: '/favicon.ico',
