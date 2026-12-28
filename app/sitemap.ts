@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { LOCAL_CITIES_SEO, SERVICES_SEO, SITE_CONFIG } from '@/lib/seo-config';
+import { WEDDING_CITIES_SEO } from '@/lib/wedding-cities-seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
@@ -46,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...locationRoutes];
+  const weddingCityRoutes: MetadataRoute.Sitemap = WEDDING_CITIES_SEO.map((loc) => ({
+    url: `${baseUrl}/wedding-invite-designers/${loc.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...weddingCityRoutes, ...serviceRoutes, ...locationRoutes];
 }

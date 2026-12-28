@@ -15,7 +15,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { LOCAL_CITIES_SEO, SITE_CONFIG } from '@/lib/seo-config';
+import { SITE_CONFIG } from '@/lib/seo-config';
+import { WEDDING_CITIES_SEO } from '@/lib/wedding-cities-seo';
 
 const PAGE_URL = `${SITE_CONFIG.url}/best-wedding-invite-website-designers`;
 
@@ -663,20 +664,20 @@ export default function BestWeddingInviteWebsiteDesignersPage() {
             NRI wedding abroad, our wedding invite website designers deliver fast worldwide:
           </p>
           <div className="flex flex-wrap gap-2 mb-5">
-            {LOCAL_CITIES_SEO.map((loc) => (
+            {WEDDING_CITIES_SEO.map((loc) => (
               <Link
                 key={loc.slug}
-                href={`/locations/${loc.slug}`}
+                href={`/wedding-invite-designers/${loc.slug}`}
                 className="px-3.5 py-1.5 bg-white border border-purple-900/15 hover:border-purple-600 text-xs font-bold text-purple-950"
               >
                 Wedding Invite Designers in {loc.city}
               </Link>
             ))}
             <Link
-              href="/services/wedding-e-invites"
+              href="/wedding-invitations"
               className="px-3.5 py-1.5 bg-purple-950 text-white text-xs font-bold"
             >
-              View Wedding E-Invites Service Overview
+              View Live Wedding Invite Demos
             </Link>
           </div>
           <p className="text-xs font-semibold text-purple-900/70">
