@@ -1,16 +1,19 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
 import { useMagneticButton } from '@/hooks/useMagneticButton';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Sparkles, Briefcase, Layers, Workflow, Info, HelpCircle } from 'lucide-react';
 import { Logo } from './Logo';
-import RandomLetterSwapNav from '@/components/ui/m-random-letter-swap-1';
+import { LiquidNavbar, NimbusIcons, type LiquidNavItem } from '@/components/ui/liquid-glass-navbar';
 import { AnnouncementBar } from './AnnouncementBar';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hasAnnouncement, setHasAnnouncement] = useState(true);
+  const router = useRouter();
+  const pathname = usePathname();
   const btnRef = useMagneticButton<HTMLButtonElement>(0.3);
 
   useEffect(() => {
@@ -29,19 +32,54 @@ export function Navbar() {
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Services', href: '#services' },
+    { label: 'E-Invites', href: '/wedding-invitations' },
     { label: 'Work', href: '#work' },
     { label: 'Process', href: '#process' },
     { label: 'About', href: '#about' },
     { label: 'FAQ', href: '#faq' },
   ];
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
+  const liquidItems: LiquidNavItem[] = [
+    { label: 'Home', icon: NimbusIcons.home, fx: 'glow' },
+    { label: 'Services', icon: <Briefcase className="w-4 h-4" />, fx: 'pop' },
+    { label: 'E-Invites', icon: <Sparkles className="w-4 h-4" />, fx: 'drop' },
+    { label: 'Work', icon: <Layers className="w-4 h-4" />, fx: 'spin' },
+    { label: 'Process', icon: <Workflow className="w-4 h-4" />, fx: 'wave' },
+    { label: 'About', icon: <Info className="w-4 h-4" />, fx: 'pop' },
+    { label: 'FAQ', icon: <HelpCircle className="w-4 h-4" />, fx: 'pop' },
+  ];
+
+  const [activeIndex, setActiveIndex] = useState<number>(
+    pathname === '/wedding-invitations' ? 2 : 0
+  );
+
+  useEffect(() => {
+    if (pathname === '/wedding-invitations') {
+      setActiveIndex(2);
+    } else if (pathname === '/') {
+      setActiveIndex(0);
+    }
+  }, [pathname]);
+
+  const handleNav = (href: string) => {
     setMobileMenuOpen(false);
+    if (href.startsWith('/')) {
+      router.push(href);
+      return;
+    }
+    if (pathname !== '/') {
+      router.push(`/${href}`);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    handleNav(href);
   };
 
   return (
@@ -67,12 +105,17 @@ export function Navbar() {
               <Logo size="sm" />
             </a>
 
-            {/* Desktop Nav Links using RandomLetterSwapNav */}
-            <div className="hidden md:block px-8 py-3 rounded-none glass-panel border border-luxury-lavender/25 shadow-glass-silk">
-              <RandomLetterSwapNav
-                onNavClick={(href) => {
-                  const target = document.querySelector(href);
-                  if (target) target.scrollIntoView({ behavior: 'smooth' });
+            {/* Desktop Nav Links using LiquidNavbar */}
+            <div className="hidden md:block">
+              <LiquidNavbar
+                items={liquidItems}
+                active={activeIndex}
+                defaultActive={0}
+                tone="light"
+                onChange={(index) => {
+                  setActiveIndex(index);
+                  const target = navLinks[index];
+                  if (target) handleNav(target.href);
                 }}
               />
             </div>

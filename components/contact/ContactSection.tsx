@@ -83,9 +83,30 @@ export function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+
+    try {
+      await fetch('https://formspree.io/f/xvkrovdq', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: 'New Contact Form Inquiry — Sumya Tech Studios',
+          template: 'Contact Form',
+          name: formData.name,
+          company: formData.company || 'N/A',
+          serviceType: formData.serviceType || 'General Inquiry',
+          budget: formData.budget || 'Not specified',
+          timeline: formData.timeline || 'Not specified',
+        }),
+      });
+    } catch {
+      // Continue to WhatsApp fallback even if network fails
+    }
 
     const message = `Hello Sumya Tech Studios! I would like to inquire about a project:\n\n` +
       `• Name: ${formData.name}\n` +
@@ -114,17 +135,16 @@ export function ContactSection() {
 
   const serviceOptions = [
     'Website Development',
-    'Wedding E-Invites & Digital Invitations',
     'Personal & Executive Portfolios',
-    'Mobile App Development',
-    'E-Commerce & Storefronts',
-    'AI Solutions & Automation',
+    'Web Applications',
+    'AI Solutions',
     'Custom Software & ERP Systems',
-    'QR Based Applications',
-    'Cloud & Deployment',
-    'UI/UX & Brand Design',
+    'UI/UX Design',
+    'Business Automation',
+    'E-Commerce & Storefronts',
     '3D WebGL & Interactive',
-    'Digital Marketing & SEO / Local SEO',
+    'Mobile App Development',
+    'Brand Strategy & Identity',
   ];
 
   const budgetOptions = [

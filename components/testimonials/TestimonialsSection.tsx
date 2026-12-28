@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useRef } from 'react';
 import { 
@@ -328,6 +328,9 @@ export function TestimonialsSection() {
           </div>
         </div>
 
+        {/* Featured Video Spotlight 2: Career Compass Social */}
+        <CareerCompassSpotlight />
+
         {/* Supporting Client Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {otherReviews.map((rev) => (
@@ -370,5 +373,248 @@ export function TestimonialsSection() {
 
       </div>
     </section>
+  );
+}
+
+function CareerCompassSpotlight() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsMuted(videoRef.current.muted);
+  };
+
+  const toggleFullscreen = () => {
+    if (!videoRef.current) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      videoRef.current.requestFullscreen();
+    }
+  };
+
+  const handleTimeUpdate = () => {
+    if (!videoRef.current) return;
+    setCurrentTime(videoRef.current.currentTime);
+  };
+
+  const handleLoadedMetadata = () => {
+    if (!videoRef.current) return;
+    setDuration(videoRef.current.duration);
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!progressRef.current || !videoRef.current) return;
+    const rect = progressRef.current.getBoundingClientRect();
+    const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    videoRef.current.currentTime = pos * duration;
+  };
+
+  const formatTime = (time: number) => {
+    if (isNaN(time)) return '0:00';
+    const mins = Math.floor(time / 60);
+    const secs = Math.floor(time % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  };
+
+  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+
+  return (
+    <div className="relative p-6 sm:p-8 md:p-12 rounded-none bg-gradient-to-b from-white/95 via-purple-50/30 to-white/90 dark:from-[#130E26]/90 dark:via-[#110A22]/90 dark:to-[#0A0714]/90 border border-purple-900/15 dark:border-purple-500/20 shadow-[0_20px_50px_-15px_rgba(59,7,100,0.08)] mb-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left: Video Player (Portrait 9:16 optimized) */}
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="relative w-full max-w-[340px] aspect-[9/16] rounded-none overflow-hidden bg-black border-2 border-purple-900/20 dark:border-purple-500/30 shadow-2xl group flex flex-col justify-end">
+            <video
+              ref={videoRef}
+              src="/testimonials/CareerCompassSocial.mp4"
+              playsInline
+              preload="metadata"
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={handleLoadedMetadata}
+              onEnded={() => setIsPlaying(false)}
+              onClick={togglePlay}
+              className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+            />
+
+            {/* Top Floating Badges */}
+            <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/70 backdrop-blur-sm text-[10px] font-bold tracking-widest uppercase text-white">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>CLIENT REVIEW</span>
+              </div>
+              <div className="px-2.5 py-1 bg-[#3B0764] text-[10px] font-bold tracking-widest uppercase text-white">
+                CAREER COMPASS SOCIAL
+              </div>
+            </div>
+
+            {/* Center Play Button */}
+            {!isPlaying && (
+              <div
+                onClick={togglePlay}
+                className="absolute inset-0 flex items-center justify-center cursor-pointer z-10"
+              >
+                <div className="w-16 h-16 rounded-full bg-[#3B0764]/90 text-white flex items-center justify-center shadow-[0_0_30px_rgba(59,7,100,0.5)] hover:scale-110 transition-transform duration-300">
+                  <Play className="w-7 h-7 fill-current ml-1" />
+                </div>
+              </div>
+            )}
+
+            {/* Bottom Controls & Seek Bar */}
+            <div className="relative z-20 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-white space-y-2.5">
+              <div
+                ref={progressRef}
+                onClick={handleSeek}
+                className="w-full h-1 bg-white/25 cursor-pointer relative group/bar"
+              >
+                <div
+                  className="h-full bg-purple-400 transition-all duration-100"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={togglePlay}
+                    aria-label={isPlaying ? 'Pause' : 'Play'}
+                    className="hover:text-pink-400 transition-colors cursor-pointer"
+                  >
+                    {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
+                  </button>
+                  <button
+                    onClick={toggleMute}
+                    aria-label={isMuted ? 'Unmute' : 'Mute'}
+                    className="hover:text-pink-400 transition-colors cursor-pointer"
+                  >
+                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                  </button>
+                  <span className="text-[11px] font-mono text-white/85">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+                </div>
+                <button
+                  onClick={toggleFullscreen}
+                  aria-label="Fullscreen"
+                  className="hover:text-pink-400 transition-colors cursor-pointer"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Review Details */}
+        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold tracking-widest uppercase">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>VERIFIED CLIENT STORY</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-amber-500">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-current" />
+                ))}
+                <span className="ml-1 text-xs font-bold text-purple-950 dark:text-zinc-200">
+                  5.0 / 5.0
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-serif text-3xl sm:text-4xl font-bold text-purple-950 dark:text-white">
+                Career Compass Social
+              </h3>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-pink-700 dark:text-pink-400 mt-1">
+                DIGITAL MARKETING &amp; BRAND GROWTH AGENCY
+              </p>
+            </div>
+
+            <div className="p-6 bg-white/80 dark:bg-white/5 border border-purple-900/10 dark:border-white/10">
+              <Quote className="w-6 h-6 text-purple-300 dark:text-purple-500/40 mb-3" />
+              <p className="font-serif text-base sm:text-lg text-purple-950/90 dark:text-zinc-200 leading-relaxed italic">
+                &ldquo;Sumya Tech Studios built a sleek, high-converting digital presence that showcases our marketing campaigns, client growth stories, and agency services effortlessly.&rdquo;
+              </p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div className="p-4 bg-white/80 dark:bg-white/5 border border-purple-900/10 dark:border-white/10 text-center">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-purple-950 dark:text-white">
+                  3×
+                </div>
+                <div className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400 mt-1">
+                  LEAD CONVERSION
+                </div>
+              </div>
+              <div className="p-4 bg-white/80 dark:bg-white/5 border border-purple-900/10 dark:border-white/10 text-center">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-purple-950 dark:text-white">
+                  &lt;0.5s
+                </div>
+                <div className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400 mt-1">
+                  PAGE LOAD SPEED
+                </div>
+              </div>
+              <div className="p-4 bg-white/80 dark:bg-white/5 border border-purple-900/10 dark:border-white/10 text-center">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-purple-950 dark:text-white">
+                  100%
+                </div>
+                <div className="text-[10px] font-bold tracking-widest uppercase text-zinc-500 dark:text-zinc-400 mt-1">
+                  BRAND IDENTITY
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-purple-900/10 dark:border-white/10">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-purple-950 dark:text-zinc-200">
+                <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 flex-shrink-0" />
+                <span>High-converting digital marketing agency portfolio &amp; lead funnel</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-purple-950 dark:text-zinc-200">
+                <CheckCircle2 className="w-4 h-4 text-pink-600 dark:text-pink-400 flex-shrink-0" />
+                <span>Fast, mobile-first experience tailored for brand storytelling</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-4 flex flex-wrap items-center gap-4">
+            <a
+              href="https://pooja-muthukumar.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto py-3.5 px-8 bg-gradient-to-r from-[#3B0764] to-purple-800 hover:from-purple-900 hover:to-purple-950 text-white rounded-none text-xs font-extrabold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2.5 shadow-md group/btn"
+            >
+              <span>Visit Career Compass Social Live</span>
+              <ExternalLink className="w-4 h-4 text-pink-300 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+            </a>
+
+            <button
+              onClick={togglePlay}
+              className="w-full sm:w-auto py-3 px-6 rounded-none glass-panel border border-purple-500/30 text-purple-950 dark:text-purple-200 hover:bg-purple-100/50 dark:hover:bg-purple-900/40 text-xs font-bold tracking-wider uppercase transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Play className="w-3.5 h-3.5 fill-current text-pink-500" />
+              <span>{isPlaying ? 'Pause Video Review' : 'Watch Video Review'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

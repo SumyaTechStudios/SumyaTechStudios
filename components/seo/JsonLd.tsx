@@ -12,7 +12,7 @@ export function JsonLd() {
     name: SITE_CONFIG.name,
     alternateName: [
       'STS',
-      'Sumya Web Studio',
+      'Sumya Tech Studios',
       'Sumya Tech Studios Digital Agency',
       'Sumya Tech Studios Wedding Invite Website Designers',
     ],

@@ -16,27 +16,19 @@ Email: info@sumyatechstudios.in
 Sumya Tech Studios designs and engineers 100% custom, mobile-first interactive wedding invitation websites and digital wedding e-invites — never generic template builders, watermarks, or static PDFs. Built on modern Next.js edge architecture, every wedding website loads in under a second across all smartphones and WhatsApp in-app browsers.
 
 ### Wedding Invite Website Packages & Pricing (INR)
-1. **Essential E-Invite Website — ₹4,999 (2–3 Days)**
-   - Custom couple branding & royal/modern theme
-   - Live wedding countdown timer & event schedule
-   - One-tap Google Maps venue navigation
-   - Rich WhatsApp & Instagram share preview card
-   - Sub-second mobile loading speed
+Live Demo Catalog: https://sumyatechstudios.in/wedding-invitations
 
-2. **Luxury Interactive Wedding Website — ₹9,999 (3–4 Days)**
-   - Bespoke motion graphics & ambient background music toggle
-   - Multi-event itinerary (Haldi, Mehendi, Sangeet, Muhurtham, Reception)
-   - Digital RSVP form with instant WhatsApp / Google Sheet sync
-   - Pre-wedding photo gallery & couple story timeline
-   - Bilingual support (English, Tamil, Hindi, Telugu, Kannada, Malayalam)
-   - Zero ads & optional custom couple domain
+1. **Economic Package — ₹999 (1–2 Days)**
+   - Live Demo: https://aravind-keerthana-invite.vercel.app/
+   - Single-page digital wedding e-invite website with couple names, date, venue details, Google Maps link & WhatsApp-ready shareable link.
 
-3. **Royal 3D & QR Guest Suite — ₹18,999 (4–5 Days)**
-   - Interactive 3D envelope reveal & floating botanical/palace animations
-   - Personalized QR guest entry passes & venue check-in tracker
-   - Travel, hotel stay, dress code & concierge guide for destination weddings
-   - Live guest photo-upload wall & digital blessings book
-   - Dedicated custom couple domain & priority concierge updates
+2. **Premium Package — ₹2,999 (2–3 Days)**
+   - Live Demo: https://anirudh-weds-kavya.vercel.app/
+   - Multi-event itinerary (Haldi, Sangeet, Muhurtham, Reception), live countdown timer, interactive RSVP form, photo gallery, background music & Google Maps venue pins.
+
+3. **Customize Package — ₹4,999 (3–5 Days)**
+   - Live Demo: https://sivani-weds-abishek-krishna.vercel.app/
+   - 100% bespoke theme, custom illustrations & couple monogram, interactive envelope / scroll-story reveal, bilingual support, guestbook wishes, QR guest passes & gift registry.
 
 ### Supported Cultural & Aesthetic Styles
 - South Indian Royal & Temple Heritage (Tamil Muhurtham, Telugu, Kannada, Malayalam)

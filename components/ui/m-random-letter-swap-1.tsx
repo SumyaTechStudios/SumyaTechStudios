@@ -9,6 +9,7 @@ interface RandomLetterSwapNavProps {
 const links = [
   { label: 'Home', href: '#hero' },
   { label: 'Services', href: '#services' },
+  { label: 'E-Invites', href: '/wedding-invitations' },
   { label: 'Work', href: '#work' },
   { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },

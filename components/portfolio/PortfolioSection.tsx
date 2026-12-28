@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { CaseStudyModal, ProjectData } from './CaseStudyModal';
 import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
+import StackingCards, { StackingCardItem } from '@/components/ui/stacking-cards';
 
 const projects: ProjectData[] = [
   {
@@ -58,7 +58,7 @@ export function PortfolioSection() {
   };
 
   return (
-    <section id="work" className="relative py-24 px-4 md:px-8 bg-white dark:bg-[#0A0810] transition-colors duration-300 scroll-mt-24">
+    <section id="work" className="relative pt-24 pb-36 md:pb-44 px-4 md:px-8 bg-white dark:bg-[#0A0810] transition-colors duration-300 scroll-mt-24">
       <div className="max-w-7xl mx-auto mb-16">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
@@ -75,23 +75,27 @@ export function PortfolioSection() {
         </div>
       </div>
 
-      {/* Vertical Stacked Projects Layout */}
-      <div className="max-w-7xl mx-auto space-y-12 md:space-y-16">
+      {/* Scroll-Stacking Projects Layout */}
+      <StackingCards totalCards={projects.length} className="max-w-7xl mx-auto">
         {projects.map((project, index) => (
-          <div
+          <StackingCardItem
             key={project.id}
-            data-cursor="project"
-            onClick={() => setSelectedProject(project)}
-            className="cursor-pointer group bg-gradient-to-b from-white via-purple-50/20 to-white dark:from-[#130E26] dark:via-[#0F0A20] dark:to-[#0A0714] border border-purple-900/10 dark:border-purple-500/20 rounded-none p-6 md:p-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12 shadow-[0_15px_45px_-10px_rgba(59,7,100,0.06)] hover:shadow-[0_25px_60px_-15px_rgba(59,7,100,0.16)] hover:border-pink-500/50 hover:-translate-y-1 transition-all duration-500 relative overflow-hidden"
+            index={index}
+            topPosition={`${110 + index * 16}px`}
+            className={index === projects.length - 1 ? 'h-auto min-h-0 pb-12' : 'min-h-[95vh]'}
           >
+            <div
+              data-cursor="project"
+              onClick={() => setSelectedProject(project)}
+              className="w-full cursor-pointer group bg-white dark:bg-[#130E26] border border-purple-900/15 dark:border-purple-500/25 rounded-none p-4 sm:p-6 md:p-10 flex flex-col lg:flex-row items-center gap-4 sm:gap-6 lg:gap-10 shadow-[0_25px_60px_-15px_rgba(59,7,100,0.18)] hover:border-pink-500/50 transition-all duration-500 relative overflow-hidden"
+            >
             {/* Image Showcase (Left side on desktop) */}
             <div className="w-full lg:w-1/2 rounded-none overflow-hidden relative border border-purple-900/10 dark:border-purple-500/20 bg-[#090613] group/img flex-shrink-0 p-2 flex items-center justify-center min-h-[260px] md:min-h-[340px]">
-              <Image
+              <img
                 src={project.image}
-                alt={`${project.name} — ${project.category} built by Sumya Tech Studios`}
-                width={800}
-                height={500}
+                alt={project.name}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-[380px] object-contain rounded-none group-hover:scale-105 transition-transform duration-500"
               />
 
@@ -160,9 +164,10 @@ export function PortfolioSection() {
                 </button>
               </div>
             </div>
-          </div>
+            </div>
+          </StackingCardItem>
         ))}
-      </div>
+      </StackingCards>
 
       {/* Case Study Modal */}
       <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />

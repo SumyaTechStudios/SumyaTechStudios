@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { X, ExternalLink, CheckCircle2 } from 'lucide-react';
 
 export interface ProjectData {
@@ -51,12 +50,10 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
         {/* Featured Image Showcase Box */}
         <div className="w-full h-64 md:h-80 rounded-none overflow-hidden mb-8 relative border border-white/10 bg-black flex items-center justify-center">
-          <Image
+          <img
             src={project.image}
-            alt={`${project.name} — ${project.category} showcase`}
-            fill
-            sizes="(max-width: 768px) 100vw, 800px"
-            className="object-cover opacity-90"
+            alt={project.name}
+            className="w-full h-full object-cover opacity-90"
           />
         </div>
 

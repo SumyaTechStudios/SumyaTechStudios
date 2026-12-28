@@ -1,284 +1,176 @@
 'use client';
 
-import { useRef } from 'react';
 import Link from 'next/link';
-import { Globe, Briefcase, Cpu, Code2, Layout, Zap, ArrowUpRight, CheckCircle2, ShoppingBag, Sparkles, Smartphone, Palette, Building2, LineChart, Heart, QrCode, Cloud } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Globe,
+  Briefcase,
+  Cpu,
+  Code2,
+  Layout,
+  Zap,
+  ShoppingBag,
+  Heart,
+  ArrowUpRight,
+} from 'lucide-react';
 
-
-interface ServiceItem {
+interface Capability {
   id: string;
-  slug: string;
   number: string;
   title: string;
   description: string;
   icon: React.ReactNode;
-  tags: string[];
-  highlights: string[];
-  gradient: string;
+  href: string;
+  tag: string;
 }
 
-const services: ServiceItem[] = [
+const capabilities: Capability[] = [
   {
     id: 'web-dev',
-    slug: 'web-development',
     number: '01',
-    title: 'WEBSITE DEVELOPMENT',
-    description: 'High-performance websites engineered to captivate visitors, rank high, and maximize conversion rates.',
-    icon: <Globe className="w-7 h-7 text-purple-600 dark:text-purple-300" />,
-    tags: ['Custom Web Design', 'Ultra-Fast Loading', 'SEO & Search Optimized', 'Mobile & Tablet Ready', 'Easy Content Manager'],
-    highlights: ['Sub-second page loads', 'SEO & Web Vitals optimized', 'Responsive across all devices'],
-    gradient: 'from-purple-500/10 via-pink-500/5 to-transparent',
-  },
-  {
-    id: 'wedding-e-invites',
-    slug: 'wedding-e-invites',
-    number: '02',
-    title: 'WEDDING E-INVITES',
-    description: 'Bespoke interactive digital wedding invitations, animated save-the-date cards, Google Maps venue pins, and WhatsApp RSVP portals.',
-    icon: <Heart className="w-7 h-7 text-rose-600 dark:text-rose-300" />,
-    tags: ['Interactive E-Invites', 'WhatsApp RSVP', 'Google Maps Venue Pin', 'QR Guest Passes', '2–5 Day Delivery'],
-    highlights: ['Custom royal & modern themes', 'One-tap WhatsApp & Maps sharing', 'Delivered in 2 to 5 days'],
-    gradient: 'from-rose-500/10 via-pink-500/5 to-transparent',
+    title: 'Website Development',
+    description:
+      'High-performance websites engineered to captivate visitors, rank high, and maximize conversion rates.',
+    icon: <Globe className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'Next.js & SEO',
   },
   {
     id: 'portfolios',
-    slug: 'executive-portfolios',
-    number: '03',
-    title: 'PORTFOLIO DEVELOPMENT',
-    description: 'High-impact personal & executive portfolio websites crafted to build authority, showcase achievements, and secure deals.',
-    icon: <Briefcase className="w-7 h-7 text-pink-600 dark:text-pink-300" />,
-    tags: ['Personal Brand Identity', 'Interactive Case Studies', 'Client Lead Capture', 'Custom Domain & Email'],
-    highlights: ['Tailored executive storytelling', 'Awwwards-grade visuals', 'Instant lead inquiry capture'],
-    gradient: 'from-pink-500/10 via-purple-500/5 to-transparent',
+    number: '02',
+    title: 'Portfolio Development',
+    description:
+      'High-impact personal & executive portfolio websites crafted to build authority and secure deals.',
+    icon: <Briefcase className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'Personal Brand',
   },
   {
     id: 'ai-solutions',
-    slug: 'ai-automation',
-    number: '04',
-    title: 'AI SOLUTIONS',
-    description: 'Intelligent AI agents and custom RAG systems that automate complex business tasks and unlock growth.',
-    icon: <Cpu className="w-7 h-7 text-indigo-600 dark:text-indigo-300" />,
-    tags: ['24/7 AI Customer Assistant', 'Automated Lead Support', 'Smart Knowledge Search', 'Business Intelligence'],
-    highlights: ['24/7 automated support', 'Private data security', 'Seamless API connection'],
-    gradient: 'from-indigo-500/10 via-purple-500/5 to-transparent',
+    number: '03',
+    title: 'AI Solutions',
+    description:
+      'Intelligent AI agents and custom RAG systems that automate complex business tasks and unlock growth.',
+    icon: <Cpu className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'Agents & RAG',
   },
   {
     id: 'custom-software',
-    slug: 'custom-software',
-    number: '05',
-    title: 'CUSTOM SOFTWARE',
-    description: 'Scalable SaaS platforms and custom web applications tailored around your company’s unique workflow.',
-    icon: <Code2 className="w-7 h-7 text-purple-600 dark:text-purple-300" />,
-    tags: ['Custom Web Application', 'Secure Client Dashboard', 'Automated Workflows', 'Scalable Cloud Portal'],
-    highlights: ['Modular clean code', 'Enterprise security', 'Built for high scale'],
-    gradient: 'from-rose-500/10 via-pink-500/5 to-transparent',
+    number: '04',
+    title: 'Custom Software',
+    description:
+      'Scalable SaaS platforms and custom web applications tailored around your company’s unique workflow.',
+    icon: <Code2 className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'SaaS & Portals',
   },
   {
     id: 'ui-ux',
-    slug: 'ui-ux-design',
-    number: '06',
-    title: 'UI/UX DESIGN',
-    description: 'User-centered product design that turns complex software features into simple, intuitive user journeys.',
-    icon: <Layout className="w-7 h-7 text-emerald-600 dark:text-emerald-300" />,
-    tags: ['User-Friendly Layouts', 'Interactive Prototypes', 'Modern Luxury Aesthetic', 'Seamless User Experience'],
-    highlights: ['Pixel-perfect components', 'Accessible UI standards', 'High conversion UX'],
-    gradient: 'from-emerald-500/10 via-teal-500/5 to-transparent',
+    number: '05',
+    title: 'UI/UX Design',
+    description:
+      'User-centered product design that turns complex software features into simple, intuitive journeys.',
+    icon: <Layout className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'Design Systems',
   },
   {
     id: 'automation',
-    slug: 'ai-automation',
-    number: '07',
-    title: 'BUSINESS AUTOMATION',
-    description: 'Connect your favorite tools, eliminate repetitive manual data entry, and accelerate operational output.',
-    icon: <Zap className="w-7 h-7 text-amber-600 dark:text-amber-300" />,
-    tags: ['Zero Manual Data Entry', 'App & CRM Integration', 'Automated Invoicing', 'Instant Team Alerts'],
-    highlights: ['Zero manual data entry', 'Real-time alert logging', 'Cross-platform sync'],
-    gradient: 'from-amber-500/10 via-orange-500/5 to-transparent',
+    number: '06',
+    title: 'Business Automation',
+    description:
+      'Connect your favorite tools, eliminate repetitive manual data entry, and accelerate operational output.',
+    icon: <Zap className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'CRM & Workflows',
   },
   {
     id: 'ecommerce',
-    slug: 'ecommerce-solutions',
+    number: '07',
+    title: 'E-Commerce',
+    description:
+      'Conversion-focused online storefronts with seamless checkout, inventory sync, and analytics.',
+    icon: <ShoppingBag className="w-5 h-5" />,
+    href: '#contact',
+    tag: 'Storefronts',
+  },
+  {
+    id: 'e-invites',
     number: '08',
-    title: 'E-COMMERCE & STOREFRONTS',
-    description: 'High-converting custom online stores with 3D product visualizers, instant checkout, and automated inventory sync.',
-    icon: <ShoppingBag className="w-7 h-7 text-violet-600 dark:text-violet-300" />,
-    tags: ['Instant Checkout Flow', 'Secure Payment Gateway', 'Interactive 3D Preview', 'Inventory Sync', 'High Conversion Store'],
-    highlights: ['High conversion checkout flow', '3D interactive product previews', 'Global multi-currency support'],
-    gradient: 'from-violet-500/10 via-purple-500/5 to-transparent',
-  },
-  {
-    id: 'webgl-3d',
-    slug: '3d-webgl-experiences',
-    number: '09',
-    title: '3D WEBGL & INTERACTIVE',
-    description: 'Immersive Three.js & WebGL spatial experiences that captivate users with 3D interactive models and Awwwards-grade graphics.',
-    icon: <Sparkles className="w-7 h-7 text-cyan-600 dark:text-cyan-300" />,
-    tags: ['3D Product Showcases', 'Interactive Brand Effects', 'Smooth Scroll Animations', 'Immersive Digital Experience'],
-    highlights: ['60fps smooth 3D canvas rendering', 'Immersive spatial brand storytelling', 'Cross-browser & mobile optimized'],
-    gradient: 'from-cyan-500/10 via-blue-500/5 to-transparent',
-  },
-  {
-    id: 'mobile-apps',
-    slug: 'mobile-app-development',
-    number: '10',
-    title: 'MOBILE APP DEVELOPMENT',
-    description: 'Native iOS and Android mobile applications engineered for high performance, fluid gesture controls, and offline readiness.',
-    icon: <Smartphone className="w-7 h-7 text-fuchsia-600 dark:text-fuchsia-300" />,
-    tags: ['iOS & Android Apps', 'Instant Push Notifications', 'Offline Support', 'App Store & Play Store Launch'],
-    highlights: ['Sub-second app responsiveness', 'Cross-platform single codebase', 'App Store & Play Store approval'],
-    gradient: 'from-fuchsia-500/10 via-pink-500/5 to-transparent',
-  },
-  {
-    id: 'qr-applications',
-    slug: 'qr-based-applications',
-    number: '11',
-    title: 'QR BASED APPLICATIONS',
-    description: 'Smart QR attendance trackers, event ticketing, digital menus, and contactless access control web systems.',
-    icon: <QrCode className="w-7 h-7 text-purple-600 dark:text-purple-300" />,
-    tags: ['QR Attendance Tracker', 'Event & Wedding Ticketing', 'Digital Menus', 'Access Control'],
-    highlights: ['Works on any smartphone browser', 'Real-time scan & check-in logs', 'Anti-duplicate ticket security'],
-    gradient: 'from-purple-500/10 via-indigo-500/5 to-transparent',
-  },
-  {
-    id: 'cloud-deployment',
-    slug: 'cloud-deployment',
-    number: '12',
-    title: 'CLOUD & DEPLOYMENT',
-    description: 'Secure, scalable cloud infrastructure, global edge CDN hosting, SSL, DNS migration, and automated CI/CD.',
-    icon: <Cloud className="w-7 h-7 text-sky-600 dark:text-sky-300" />,
-    tags: ['Global Edge CDN', 'SSL & Domain Security', 'Zero-Downtime Migration', 'Automated Backups'],
-    highlights: ['99.9% uptime architecture', 'Sub-second global edge caching', 'Automated CI/CD pipelines'],
-    gradient: 'from-sky-500/10 via-blue-500/5 to-transparent',
-  },
-  {
-    id: 'erp-systems',
-    slug: 'product-erp-development',
-    number: '13',
-    title: 'ERP & ENTERPRISE SYSTEMS',
-    description: 'Custom Enterprise Resource Planning (ERP) software connecting inventory, financial ledgers, HR, supply chain, and operations into a single real-time dashboard.',
-    icon: <Building2 className="w-7 h-7 text-blue-600 dark:text-blue-300" />,
-    tags: ['Unified Operations Dashboard', 'Automated Inventory & Billing', 'HR & Payroll Modules', 'Real-Time Enterprise Analytics', 'Custom Workflows & Reporting'],
-    highlights: ['Centralized multi-department data hub', 'Role-based access & security control', 'Automated business reporting & sync'],
-    gradient: 'from-blue-500/10 via-indigo-500/5 to-transparent',
-  },
-  {
-    id: 'digital-marketing-seo',
-    slug: 'digital-marketing-seo',
-    number: '14',
-    title: 'DIGITAL MARKETING & SEO',
-    description: 'Data-driven Search Engine Optimization (SEO), Local SEO, AEO, GEO, and conversion rate optimization to rank #1.',
-    icon: <LineChart className="w-7 h-7 text-emerald-600 dark:text-emerald-300" />,
-    tags: ['SEO & #1 Google Ranking', 'Local SEO & Maps', 'AEO & GEO AI Search', 'Organic Lead Pipeline'],
-    highlights: ['Top Search Engine & Maps ranking', 'AI Answer Engine (AEO/GEO) ready', 'Real-time conversion analytics'],
-    gradient: 'from-emerald-500/10 via-teal-500/5 to-transparent',
+    title: 'Wedding E-Invitations',
+    description:
+      'Bespoke digital wedding invitations—Economic, Premium, and Custom—crafted for effortless sharing.',
+    icon: <Heart className="w-5 h-5" />,
+    href: '/wedding-invitations',
+    tag: '3 Packages',
   },
 ];
 
 export function ServicesSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const handleInquiry = (serviceTitle: string) => {
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="services" ref={containerRef} className="relative py-28 px-4 md:px-8 overflow-hidden transition-colors duration-300 scroll-mt-24">
-      {/* Background Glows */}
-      <div className="ambient-glow-1 top-20 right-10" />
-      <div className="ambient-glow-2 bottom-20 left-10" />
-
-      <div className="max-w-7xl mx-auto z-10">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none glass-panel border border-luxury-lavender/30 text-[11px] font-bold tracking-widest text-ebony dark:text-silk-100 uppercase mb-4 shadow-glass-silk">
-              OUR CAPABILITIES
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ebony dark:text-silk-100 leading-tight">
-              WE TURN IDEAS INTO <br />
-              <span className="text-gradient-hero italic font-normal">DIGITAL PRODUCTS.</span>
-            </h2>
-          </div>
-          <p className="text-ebony-muted dark:text-text-secondary text-base md:text-lg max-w-lg font-medium leading-relaxed">
-            Full-cycle engineering, strategic design, and custom digital products crafted to move your business forward.
-          </p>
+    <section
+      id="services"
+      className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-16">
+        <div className="max-w-2xl">
+          <span className="inline-block text-xs font-black tracking-[0.25em] uppercase text-purple-900 dark:text-purple-300 mb-3">
+            Our Capabilities
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-ebony dark:text-white leading-tight">
+            What We Build &amp; Craft
+          </h2>
         </div>
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 max-w-md leading-relaxed">
+          End-to-end digital engineering, design, and automation tailored for ambitious brands, founders, and couples.
+        </p>
+      </div>
 
-        {/* Bento Grid Layout (2 Columns on Desktop) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="service-bento-card relative flex flex-col justify-between p-8 md:p-10 rounded-none bg-gradient-to-b from-white/95 via-purple-50/30 to-white/90 dark:from-[#130E26]/90 dark:via-[#110A22]/90 dark:to-[#0A0714]/90 border border-purple-900/10 dark:border-purple-500/20 shadow-[0_15px_45px_-10px_rgba(59,7,100,0.06)] hover:shadow-[0_25px_60px_-15px_rgba(59,7,100,0.16)] hover:border-purple-500/50 transition-all duration-500 group overflow-hidden hover:-translate-y-1.5"
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+        {capabilities.map((cap, index) => (
+          <motion.div
+            key={cap.id}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, delay: index * 0.06, ease: 'easeOut' }}
+            whileHover={{ y: -6 }}
+            className="h-full"
+          >
+            <Link
+              href={cap.href}
+              className="group relative h-full glass-panel border border-luxury-lavender/25 p-6 flex flex-col justify-between overflow-hidden transition-colors duration-300 hover:border-purple-600/50 dark:hover:border-purple-400/50 hover:shadow-glass-card"
             >
-              {/* Ambient Corner Glow Effect */}
-              <div className={`absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br ${service.gradient} rounded-none blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`} />
-
-              <div className="relative z-10 space-y-6">
-                {/* Header Row: Number */}
-                <div className="flex items-center justify-between">
-                  <span className="font-serif text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#3B0764] via-purple-700 to-pink-600 dark:from-purple-300 dark:via-pink-300 dark:to-pink-400">
-                    {service.number}
+              <span className="absolute top-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[#3B0764] via-purple-500 to-pink-500 transition-all duration-500 group-hover:w-full" />
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-3 bg-[#3B0764]/10 dark:bg-purple-500/20 text-[#3B0764] dark:text-purple-200 group-hover:bg-[#3B0764] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                    {cap.icon}
+                  </div>
+                  <span className="text-xs font-mono font-bold text-zinc-400 dark:text-zinc-500">
+                    {cap.number}
                   </span>
                 </div>
 
-                {/* Title & Description */}
-                <div>
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold text-purple-950 dark:text-white mb-3 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-purple-900/80 dark:text-zinc-300 text-sm md:text-base leading-relaxed font-medium">
-                    {service.description}
-                  </p>
-                </div>
+                <h3 className="font-serif text-xl font-bold text-ebony dark:text-white mb-2.5 group-hover:text-[#3B0764] dark:group-hover:text-purple-300 transition-colors">
+                  {cap.title}
+                </h3>
 
-                {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {service.tags.map((tag, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[11px] font-semibold text-[#3B0764] dark:text-purple-200 bg-purple-100/70 dark:bg-purple-900/30 border border-purple-200/80 dark:border-purple-500/30 px-3.5 py-1.5 rounded-none backdrop-blur-sm"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Key Benefits Checklist */}
-                <div className="space-y-2.5 pt-3 border-t border-purple-900/10 dark:border-white/10">
-                  {service.highlights.map((highlight, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-xs md:text-sm font-semibold text-purple-950 dark:text-zinc-200">
-                      <div className="w-4 h-4 rounded-none bg-pink-500/15 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-pink-600 dark:text-pink-400" />
-                      </div>
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">
+                  {cap.description}
+                </p>
               </div>
 
-              {/* Bottom Action Button */}
-              <div className="relative z-10 pt-6 mt-6 flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => handleInquiry(service.title)}
-                  className="flex-1 py-3.5 px-6 rounded-none bg-[#3B0764] dark:bg-purple-600 hover:bg-purple-950 dark:hover:bg-purple-700 text-white flex items-center justify-between text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-md group/btn hover:shadow-xl hover:shadow-purple-900/20 cursor-pointer"
-                >
-                  <span>Start {service.title}</span>
-                  <ArrowUpRight className="w-4 h-4 text-pink-300 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
-                </button>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="py-3.5 px-5 rounded-none border border-purple-900/20 dark:border-purple-400/30 hover:border-purple-600 text-purple-950 dark:text-purple-200 flex items-center justify-center text-xs font-bold tracking-widest uppercase transition-colors"
-                >
-                  Details
-                </Link>
+              <div className="pt-4 border-t border-luxury-lavender/20 flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-purple-900/75 dark:text-purple-300/80">
+                  {cap.tag}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-purple-900 dark:text-purple-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-            </div>
-          ))}
-        </div>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </section>
   );

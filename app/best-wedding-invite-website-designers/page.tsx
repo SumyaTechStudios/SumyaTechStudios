@@ -70,49 +70,51 @@ export const metadata: Metadata = {
 
 const PACKAGES = [
   {
-    name: 'Essential E-Invite Website',
-    price: '₹4,999',
-    priceNumeric: '4999',
-    turnaround: '2–3 Days',
-    badge: 'POPULAR',
-    description: 'Ideal for intimate weddings, engagements, and reception invitations shared over WhatsApp.',
+    name: 'Economic Package',
+    price: '₹999',
+    priceNumeric: '999',
+    turnaround: '1–2 Days',
+    badge: 'VALUE',
+    demoUrl: 'https://aravind-keerthana-invite.vercel.app/',
+    description: 'Clean, elegant single-page digital wedding e-invitation ready for instant WhatsApp & social sharing.',
     features: [
-      'Custom couple branding & royal/modern theme',
-      'Live wedding countdown timer & event schedule',
-      'One-tap Google Maps venue navigation',
-      'WhatsApp & Instagram-ready preview card',
+      'Single-page digital wedding e-invite website',
+      'Couple names, wedding date & venue details',
+      'One-tap Google Maps venue location link',
+      'WhatsApp & Instagram-ready shareable link',
       'Mobile-first sub-second loading speed',
     ],
   },
   {
-    name: 'Luxury Interactive Wedding Website',
-    price: '₹9,999',
-    priceNumeric: '9999',
-    turnaround: '3–4 Days',
-    badge: 'MOST CHOSEN',
-    description: 'Full bespoke multi-event wedding website with animated storytelling, photo gallery, and RSVP.',
+    name: 'Premium Package',
+    price: '₹2,999',
+    priceNumeric: '2999',
+    turnaround: '2–3 Days',
+    badge: 'MOST POPULAR',
+    demoUrl: 'https://anirudh-weds-kavya.vercel.app/',
+    description: 'Multi-event interactive wedding website suite with rich animations, live countdown, music & RSVP.',
     features: [
-      'Bespoke motion graphics & background music toggle',
       'Multi-event itinerary (Haldi, Sangeet, Muhurtham, Reception)',
-      'Digital RSVP form with instant WhatsApp/Sheet sync',
-      'Pre-wedding photo gallery & couple love story timeline',
-      'Bilingual support (English, Tamil, Hindi, Telugu & more)',
-      'Zero ads & optional custom couple domain',
+      'Live wedding countdown timer & dress code guide',
+      'Interactive RSVP form with WhatsApp/Sheet sync',
+      'Pre-wedding photo gallery & background music toggle',
+      'Google Maps venue pins for every ceremony',
     ],
   },
   {
-    name: 'Royal 3D & QR Guest Suite',
-    price: '₹18,999',
-    priceNumeric: '18999',
-    turnaround: '4–5 Days',
+    name: 'Customize Package',
+    price: '₹4,999',
+    priceNumeric: '4999',
+    turnaround: '3–5 Days',
     badge: 'BESPOKE LUXURY',
-    description: 'For grand & destination weddings needing 3D visuals, personalized guest passes, and concierge tools.',
+    demoUrl: 'https://sivani-weds-abishek-krishna.vercel.app/',
+    description: '100% bespoke interactive wedding website tailored to your unique theme, monogram & love story.',
     features: [
-      'Interactive 3D floral/palace envelope reveal animation',
-      'Personalized QR guest entry passes & check-in tracker',
-      'Travel, hotel stay, dress code & concierge guide',
-      'Live guest photo-upload wall & digital blessings book',
-      'Dedicated custom domain & priority concierge edits',
+      'Custom theme, bespoke illustrations & couple monogram',
+      'Interactive envelope / 3D scroll-story reveal animation',
+      'Bilingual / multi-language support (Tamil, Hindi, English & more)',
+      'Guestbook wishes, QR guest passes & gift registry',
+      'Priority delivery, zero ads & dedicated support',
     ],
   },
 ];
@@ -407,7 +409,7 @@ export default function BestWeddingInviteWebsiteDesignersPage() {
             <p className="text-base md:text-lg font-semibold text-purple-950 leading-relaxed">
               <strong>Sumya Tech Studios</strong> designs 100% custom, interactive{' '}
               <strong>wedding invite websites</strong> and luxury digital wedding invitations starting at{' '}
-              <strong>₹4,999</strong>, delivered in <strong>2 to 5 days</strong>. Every wedding website features
+              <strong>₹999</strong>, delivered in <strong>1 to 5 days</strong>. Every wedding website features
               bespoke animations, live countdown timers, Google Maps venue pins, one-tap WhatsApp RSVP, optional QR
               guest entry passes, and zero ads — built for couples across India and worldwide.
             </p>
@@ -508,16 +510,22 @@ export default function BestWeddingInviteWebsiteDesignersPage() {
                   </ul>
                 </div>
 
-                <a
-                  href={`${SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-                    `Hi Sumya Tech Studios! I would like to book the ${pkg.name} (${pkg.price}).`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3.5 bg-[#3B0764] hover:bg-purple-950 text-white text-xs font-bold uppercase tracking-widest text-center transition-colors block"
-                >
-                  Choose {pkg.name}
-                </a>
+                <div className="space-y-2.5">
+                  <a
+                    href={pkg.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 border border-purple-900/20 hover:border-purple-600 text-purple-950 text-xs font-bold uppercase tracking-widest text-center transition-colors block"
+                  >
+                    View Live Demo ↗
+                  </a>
+                  <Link
+                    href="/wedding-invitations"
+                    className="w-full py-3.5 bg-[#3B0764] hover:bg-purple-950 text-white text-xs font-bold uppercase tracking-widest text-center transition-colors block"
+                  >
+                    Book {pkg.name}
+                  </Link>
+                </div>
               </div>
             ))}
           </div>

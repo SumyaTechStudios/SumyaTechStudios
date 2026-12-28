@@ -14,7 +14,7 @@ import { BotanicalFlourish } from '@/components/botanical/BotanicalFlourish';
 
 export default function Home() {
   return (
-    <div className="relative w-full overflow-hidden bg-white dark:bg-[#0A0810] text-ebony dark:text-silk-100 transition-colors duration-500">
+    <div className="relative w-full overflow-x-clip bg-white dark:bg-[#0A0810] text-ebony dark:text-silk-100 transition-colors duration-500">
       <SmoothScrollWrapper />
       <HeroSection />
       <BotanicalFlourish variant="divider" />
