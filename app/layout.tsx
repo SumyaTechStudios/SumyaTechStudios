@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Inter, Syne, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/navigation/Navbar';
@@ -165,6 +166,18 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-white text-ebony antialiased selection:bg-dustyrose/30 selection:text-ebony transition-colors duration-500">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-RR2ELRSV7P"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-RR2ELRSV7P');
+          `}
+        </Script>
         <PageLoader />
         <ScrollProgressBar />
         <CustomCursor />
