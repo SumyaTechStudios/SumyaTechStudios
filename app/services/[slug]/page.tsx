@@ -163,6 +163,15 @@ export default function ServiceDetailPage({ params }: PageProps) {
               <span>Request Custom Quote (From {service.startingPrice})</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
+            {service.slug === 'wedding-e-invites' && (
+              <Link
+                href="/best-wedding-invite-website-designers"
+                className="px-7 py-4 bg-rose-50 border border-rose-300 hover:border-rose-500 text-rose-800 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-colors"
+              >
+                <span>Compare Wedding Invite Packages &amp; Themes</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
 

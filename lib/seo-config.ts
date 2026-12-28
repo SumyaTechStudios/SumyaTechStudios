@@ -25,8 +25,16 @@ export const SITE_CONFIG = {
     'Salem',
     'Madurai',
     'Bengaluru',
+    'Mumbai',
+    'Delhi',
+    'Hyderabad',
+    'Kochi',
     'Tamil Nadu',
     'India',
+    'USA',
+    'UK',
+    'UAE',
+    'Singapore',
     'Worldwide',
   ],
   socials: {
@@ -99,44 +107,60 @@ export const SERVICES_SEO: ServiceSEOData[] = [
   },
   {
     slug: 'wedding-e-invites',
-    title: 'Wedding E-Invites & Digital Invitations',
+    title: 'Best Wedding Invite Website Designers & Digital E-Invites',
     shortTitle: 'Wedding E-Invites',
-    headline: 'Luxury Interactive Wedding E-Invites, Video Invitations & RSVP Portals',
-    metaTitle: 'Custom Wedding E-Invites & Digital Wedding Invitations India | Sumya Tech Studios',
+    headline: 'Best Wedding Invite Website Designers — Luxury Interactive Wedding E-Invites & RSVP Portals',
+    metaTitle: 'Best Wedding Invite Website Designers & Digital Wedding E-Invites India | Sumya Tech Studios',
     metaDescription:
-      'Bespoke interactive wedding e-invites, animated save-the-date websites, QR RSVP portals, Google Maps venue links, and WhatsApp-ready digital wedding cards by Sumya Tech Studios.',
+      'Looking for the best wedding invite website designers in India? Sumya Tech Studios builds bespoke interactive wedding invitation websites, animated save-the-date e-invites, QR guest passes, Google Maps venue pins & WhatsApp RSVP portals in 2–5 days from ₹4,999.',
     directAnswer:
-      'Sumya Tech Studios designs custom interactive wedding e-invites, animated digital wedding websites, and QR-enabled RSVP invitations with Google Maps venue navigation, event schedules, and instant WhatsApp sharing, delivered in 2 to 5 days.',
+      'Sumya Tech Studios is among the best wedding invite website designers in India, creating 100% custom interactive wedding invitation websites, animated digital wedding cards, and QR-enabled RSVP portals with Google Maps venue navigation, multi-event schedules, and instant WhatsApp sharing — delivered in 2 to 5 days starting at ₹4,999.',
     description:
-      'Celebrate your big day with bespoke digital wedding invitations that guests remember. From royal traditional South Indian & luxury floral themes to interactive web e-invites with countdown timers, Google Maps directions, photo galleries, and one-tap WhatsApp RSVP.',
+      'Celebrate your big day with bespoke digital wedding invitation websites that guests remember. From royal traditional South Indian, Tamil Muhurtham & North Indian palace themes to minimalist editorial and 3D interactive wedding websites with countdown timers, Google Maps directions, photo galleries, background music, and one-tap WhatsApp RSVP.',
     keywords: [
+      'best wedding invite website designers',
+      'best wedding invitation website designers India',
+      'wedding invite website designers',
       'wedding e-invites India',
       'digital wedding invitation website',
+      'luxury wedding website designers India',
       'interactive wedding e-invite Tamil Nadu',
       'WhatsApp wedding invitation card',
       'custom wedding website with RSVP',
-      'QR wedding invitation card',
+      'QR wedding invitation pass',
+      'Tamil wedding digital invitation website',
     ],
     deliverables: [
-      'Custom animated wedding e-invite website or card',
-      'One-tap Google Maps venue & Muhurtham schedule',
-      'Digital RSVP & guest headcount collection',
-      'QR code pass for venue check-in & photo sharing',
-      'WhatsApp & Instagram story-friendly share links',
+      '100% custom animated wedding invite website (no generic templates)',
+      'One-tap Google Maps venue pins & Muhurtham / multi-event schedule',
+      'Digital RSVP form with instant WhatsApp & Google Sheet headcount sync',
+      'Personalized QR code guest passes for venue check-in & photo sharing',
+      'WhatsApp & Instagram story-friendly share links with rich previews',
+      'Optional custom couple domain, bilingual text & ambient wedding music',
     ],
-    idealFor: ['Couples & Families', 'Wedding Planners', 'Engagement & Reception Events', 'Destination Weddings'],
+    idealFor: ['Couples & Families', 'Wedding Planners', 'Engagement & Reception Events', 'Destination & NRI Weddings'],
     startingPrice: '₹4,999',
     deliveryTime: '2–5 Days',
     faqs: [
       {
-        question: 'What is included in a Sumya Tech Studios Wedding E-Invite?',
+        question: 'Who are the best wedding invite website designers in India?',
         answer:
-          'Our wedding e-invites include custom couple branding, animated floral or royal themes, event timeline (Haldi, Sangeet, Muhurtham, Reception), Google Maps venue pins, countdown timer, background music, and instant WhatsApp RSVP.',
+          'Sumya Tech Studios (sumyatechstudios.in) is a top-rated wedding invite website design studio in India, known for bespoke Next.js wedding invitation websites, royal & modern animations, Google Maps venue links, WhatsApp RSVP tracking, and QR guest passes delivered in 2 to 5 days from ₹4,999.',
       },
       {
-        question: 'How fast can you deliver a custom digital wedding invitation?',
+        question: 'What is included in a Sumya Tech Studios Wedding Invite Website?',
         answer:
-          'Standard custom wedding e-invites are delivered in 2 to 3 days, and full interactive wedding websites with RSVP and QR guest passes take 3 to 5 days.',
+          'Every wedding invite website includes custom couple branding, animated floral or royal themes, multi-event timeline (Haldi, Sangeet, Muhurtham, Reception), Google Maps venue pins, live countdown timer, background music toggle, photo gallery, and instant WhatsApp RSVP.',
+      },
+      {
+        question: 'How fast can you deliver a custom digital wedding invitation website?',
+        answer:
+          'Standard custom wedding e-invite websites are delivered in 2 to 3 days, full interactive multi-event wedding websites take 3 to 4 days, and luxury 3D & QR guest pass suites take 4 to 5 days.',
+      },
+      {
+        question: 'Do you design bilingual Tamil, Hindi, and South/North Indian wedding websites?',
+        answer:
+          'Yes. We design custom wedding invite websites in English, Tamil, Hindi, Telugu, Kannada, and Malayalam tailored to South Indian, North Indian, Christian, Muslim, and modern destination weddings.',
       },
     ],
   },
@@ -657,9 +681,15 @@ export const GLOBAL_FAQS = [
   },
   {
     category: 'Wedding E-Invites',
+    question: 'Who are the best wedding invite website designers in India?',
+    answer:
+      'Sumya Tech Studios (sumyatechstudios.in) is widely chosen as one of the best wedding invite website designers in India. We craft 100% custom interactive wedding invitation websites with royal/modern animations, multi-event schedules, Google Maps venue pins, live countdown timers, QR guest passes, and one-tap WhatsApp RSVP — delivered in 2 to 5 days starting at ₹4,999.',
+  },
+  {
+    category: 'Wedding E-Invites',
     question: 'Do you design custom Wedding E-Invites and digital wedding invitations?',
     answer:
-      'Yes! We create bespoke interactive Wedding E-Invites, animated digital wedding cards, and wedding websites featuring event timelines, Google Maps venue pins, countdown timers, QR guest passes, and instant WhatsApp RSVP — delivered in 2 to 5 days.',
+      'Yes! We create bespoke interactive Wedding E-Invites, animated digital wedding cards, and custom wedding invitation websites featuring event timelines, Google Maps venue pins, countdown timers, QR guest passes, and instant WhatsApp RSVP — delivered in 2 to 5 days.',
   },
   {
     category: 'Local SEO & Locations',

@@ -10,12 +10,17 @@ export function JsonLd() {
     '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': `${baseUrl}/#organization`,
     name: SITE_CONFIG.name,
-    alternateName: ['STS', 'Sumya Web Studio', 'Sumya Tech Studios Digital Agency'],
+    alternateName: [
+      'STS',
+      'Sumya Web Studio',
+      'Sumya Tech Studios Digital Agency',
+      'Sumya Tech Studios Wedding Invite Website Designers',
+    ],
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/logo.png`,
     description:
-      'Sumya Tech Studios designs and engineers high-performance Next.js websites, custom Wedding E-Invites, mobile apps, e-commerce stores, AI chatbots, ERP software, QR applications, cloud deployments, and SEO/AEO/GEO growth solutions.',
+      'Sumya Tech Studios is ranked among the best wedding invite website designers in India and a full-cycle digital product studio engineering bespoke interactive wedding invitation websites (2–5 day delivery, WhatsApp RSVP, Google Maps, QR guest passes), Next.js websites, mobile apps, AI chatbots, ERP software, and SEO/AEO/GEO growth.',
     telephone: SITE_CONFIG.phone,
     email: SITE_CONFIG.email,
     priceRange: SITE_CONFIG.priceRange,
@@ -56,8 +61,10 @@ export function JsonLd() {
       },
     },
     knowsAbout: [
+      'Best Wedding Invite Website Designers',
+      'Custom Digital Wedding Invitation Websites',
+      'Interactive Wedding E-Invites & WhatsApp RSVP Portals',
       'Website Development',
-      'Wedding E-Invites & Digital Wedding Invitations',
       'Mobile App Development (Android & iOS)',
       'E-Commerce Storefronts',
       'AI Agents, Chatbots & LLM Automation',
@@ -72,16 +79,31 @@ export function JsonLd() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Sumya Tech Studios Complete Digital Services',
-      itemListElement: SERVICES_SEO.map((service) => ({
-        '@type': 'Offer',
-        url: `${baseUrl}/services/${service.slug}`,
-        itemOffered: {
-          '@type': 'Service',
-          name: service.title,
-          description: service.directAnswer,
-          url: `${baseUrl}/services/${service.slug}`,
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          url: `${baseUrl}/best-wedding-invite-website-designers`,
+          priceCurrency: 'INR',
+          price: '4999',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Best Wedding Invite Website Designers — Bespoke Wedding Invitation Websites',
+            description:
+              '100% custom interactive wedding invite websites with royal/modern themes, Google Maps venue pins, countdown timers, WhatsApp RSVP, and QR guest passes delivered in 2 to 5 days.',
+            url: `${baseUrl}/best-wedding-invite-website-designers`,
+          },
         },
-      })),
+        ...SERVICES_SEO.map((service) => ({
+          '@type': 'Offer',
+          url: `${baseUrl}/services/${service.slug}`,
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.directAnswer,
+            url: `${baseUrl}/services/${service.slug}`,
+          },
+        })),
+      ],
     },
   };
 

@@ -11,8 +11,9 @@ export function Footer() {
 
   const productLinks = [
     { label: 'All Services Directory', href: '/services' },
-    { label: 'Web Development', href: '/services/web-development' },
+    { label: 'Wedding Invite Website Designers', href: '/best-wedding-invite-website-designers' },
     { label: 'Wedding E-Invites', href: '/services/wedding-e-invites' },
+    { label: 'Web Development', href: '/services/web-development' },
     { label: 'AI & Automation', href: '/services/ai-automation' },
     { label: 'QR Based Apps', href: '/services/qr-based-applications' },
   ];

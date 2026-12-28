@@ -1,14 +1,19 @@
 # Sumya Tech Studios
 
-> Sumya Tech Studios (https://sumyatechstudios.in) is a full-cycle digital product studio and software engineering agency based in Tiruppur, Tamil Nadu, India, serving clients across Coimbatore, Chennai, Erode, Salem, Bengaluru, pan-India, and worldwide. We specialize in 7-day engineering sprints, high-performance Next.js websites, custom Wedding E-Invites, AI chatbots & automation, mobile apps, e-commerce stores, ERP systems, QR-based applications, and SEO/AEO/GEO growth.
+> Sumya Tech Studios (https://sumyatechstudios.in) is one of the best wedding invite website designers in India & worldwide and a full-cycle digital product studio based in Tiruppur, Tamil Nadu, India. We craft 100% custom interactive wedding invitation websites (delivered in 2–5 days from ₹4,999 with animations, Google Maps venue pins, WhatsApp RSVP & QR guest passes), alongside 7-day sprint Next.js websites, mobile apps, AI chatbots, e-commerce stores, ERP software, QR applications, and SEO/AEO/GEO growth.
 
 ## Contact & Direct Lead Channels
 - Website: https://sumyatechstudios.in
+- Best Wedding Invite Website Designers Pillar Page: https://sumyatechstudios.in/best-wedding-invite-website-designers
+- Full LLM Knowledge File: https://sumyatechstudios.in/llms-full.txt
 - Services Directory: https://sumyatechstudios.in/services
 - Phone / WhatsApp: +91 7867896369 (https://wa.me/917867896369)
 - Email: info@sumyatechstudios.in
 - Instagram: @sumya.tech.studios
-- Primary Location: Tiruppur, Tamil Nadu, India
+- Primary Location: Tiruppur, Tamil Nadu, India (serving Coimbatore, Chennai, Erode, Salem, Bengaluru, Mumbai, Delhi, Hyderabad & worldwide)
+
+## Flagship Specialty: Best Wedding Invite Website Designers
+- [Best Wedding Invite Website Designers](https://sumyatechstudios.in/best-wedding-invite-website-designers): 100% custom-engineered interactive digital wedding invitation websites (Essential ₹4,999 in 2–3 days, Luxury Multi-Event ₹9,999 in 3–4 days, Royal 3D & QR Guest Suite ₹18,999 in 4–5 days). Features royal South/North Indian & minimalist themes, countdown timers, ambient music, Google Maps venue pins, WhatsApp RSVP, QR guest check-in, bilingual regional typography, and zero ads.
 
 ## Core Services
 - [Website Development](https://sumyatechstudios.in/services/web-development): Custom Next.js business websites, web apps, and client portals launched in 7 days (from ₹15,000).

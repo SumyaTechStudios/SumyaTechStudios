@@ -36,19 +36,24 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Sumya Tech Studios | Website Development, Wedding E-Invites, AI & Software Studio India',
+    default: 'Sumya Tech Studios | Best Wedding Invite Website Designers, Web Development & AI Studio India',
     template: '%s | Sumya Tech Studios',
   },
   description:
-    'Sumya Tech Studios designs and engineers high-performance Next.js websites, custom Wedding E-Invites, mobile apps, e-commerce stores, AI chatbots, ERP software, QR applications & Local SEO in Tiruppur, Coimbatore, Chennai, Tamil Nadu & India.',
+    'Sumya Tech Studios — Best Wedding Invite Website Designers & Full-Cycle Digital Studio in India. Bespoke interactive digital wedding invitation websites (from ₹4,999 in 2–5 days), Next.js websites, mobile apps, AI chatbots, ERP software & SEO/AEO/GEO.',
   keywords: [
+    'Best Wedding Invite Website Designers',
+    'Best Wedding Invitation Website Designers India',
+    'Wedding Invite Website Designers',
+    'Custom Wedding Invitation Website',
+    'Luxury Digital Wedding Invitation Website',
+    'Interactive Wedding E-Invites India',
+    'WhatsApp RSVP Wedding Website',
     'Sumya Tech Studios',
     'Website Development Company India',
     'Web Development Tiruppur',
     'Web Design Coimbatore',
     'Website Development Chennai',
-    'Wedding E-Invites India',
-    'Digital Wedding Invitation Website',
     'QR Based Applications Attendance Ticketing',
     'Mobile App Development Android iOS',
     'E-Commerce Website Development India',
@@ -84,9 +89,9 @@ export const metadata: Metadata = {
     apple: '/logo.png',
   },
   openGraph: {
-    title: 'Sumya Tech Studios | Website Development, Wedding E-Invites, AI & Software Studio',
+    title: 'Sumya Tech Studios | Best Wedding Invite Website Designers, Web Dev & AI Studio',
     description:
-      'High-performance Next.js websites, custom Wedding E-Invites, mobile apps, AI solutions, ERP software, QR systems & SEO engineered in 7-day sprints.',
+      'Bespoke interactive wedding invite websites (2–5 day delivery, WhatsApp RSVP, Google Maps, QR passes), high-performance Next.js websites, mobile apps, AI solutions & SEO.',
     url: baseUrl,
     siteName: 'Sumya Tech Studios',
     images: [
@@ -94,7 +99,7 @@ export const metadata: Metadata = {
         url: `${baseUrl}/logo.png`,
         width: 1200,
         height: 630,
-        alt: 'Sumya Tech Studios Logo Mark',
+        alt: 'Sumya Tech Studios — Best Wedding Invite Website Designers & Digital Studio',
       },
     ],
     locale: 'en_IN',
@@ -102,9 +107,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sumya Tech Studios | Website Development, Wedding E-Invites & AI Studio',
+    title: 'Sumya Tech Studios | Best Wedding Invite Website Designers & Digital Studio',
     description:
-      'Next.js websites, Wedding E-Invites, mobile apps, AI solutions, custom ERP software & Local SEO.',
+      'Custom interactive wedding invite websites, Next.js web apps, mobile apps, AI solutions & SEO/AEO/GEO.',
     images: [`${baseUrl}/logo.png`],
   },
   robots: {
@@ -119,7 +124,11 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: ['P5_cXl50pm6QY3ietTyK0rU3zlQfidLQRHc7PbTc1Ug', 'w_5KZZqlknyxHR5PImL0SMXseBvnh8Q3BcLyV_OzGno'],
+    google: [
+      'P5_cXl50pm6QY3ietTyK0rU3zlQfidLQRHc7PbTc1Ug',
+      'w_5KZZqlknyxHR5PImL0SMXseBvnh8Q3BcLyV_OzGno',
+      'LtxAKQwAt_zhFiGPyF9pgtuXMK6jaRIemkiCAo7zev4',
+    ],
   },
 };
 

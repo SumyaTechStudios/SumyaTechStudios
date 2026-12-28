@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/'],
+        disallow: ['/api/'],
       },
       {
         userAgent: [
@@ -21,10 +21,16 @@ export default function robots(): MetadataRoute.Robots {
           'OAI-SearchBot',
           'ChatGPT-User',
           'PerplexityBot',
+          'Perplexity-User',
           'ClaudeBot',
+          'Claude-SearchBot',
           'anthropic-ai',
           'Google-Extended',
           'Applebot-Extended',
+          'Meta-ExternalAgent',
+          'Amazonbot',
+          'YouBot',
+          'DuckAssistBot',
           'CCBot',
         ],
         allow: '/',
