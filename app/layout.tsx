@@ -37,12 +37,16 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sumyatechstudios.in
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Sumya Tech Studios | Best Wedding Invite Website Designers, Web Development & AI Studio India',
+    default: 'Sumya Tech Studios | Wedding E-Invite & Best Wedding Invite Website Designers India',
     template: '%s | Sumya Tech Studios',
   },
   description:
-    'Sumya Tech Studios — Best Wedding Invite Website Designers & Full-Cycle Digital Studio in India. Bespoke interactive digital wedding invitation websites (from ₹4,999 in 2–5 days), Next.js websites, mobile apps, AI chatbots, ERP software & SEO/AEO/GEO.',
+    'Sumya Tech Studios — Custom Wedding E-Invites (from ₹999 in 1–5 days) & Best Wedding Invite Website Designers in India. Interactive WhatsApp digital wedding invitations with live demos, Google Maps pins, RSVP, plus Next.js websites, mobile apps & AI.',
   keywords: [
+    'Wedding E Invite',
+    'Wedding E-Invite',
+    'Digital Wedding E Invite',
+    'WhatsApp Wedding E Invite',
     'Best Wedding Invite Website Designers',
     'Best Wedding Invitation Website Designers India',
     'Wedding Invite Website Designers',

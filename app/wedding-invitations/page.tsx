@@ -143,14 +143,15 @@ export default function WeddingInvitationsPage() {
             Wedding E-Invitation Studio
           </div>
           <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight text-ebony dark:text-white mb-6 leading-tight">
-            Wedding E-Invitation{' '}
+            Custom Wedding E-Invite{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-fuchsia-600 to-rose-500 dark:from-purple-300 dark:via-pink-300 dark:to-amber-200">
-              Packages
+              Websites &amp; Packages
             </span>
           </h1>
-          <p className="text-base md:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
-            Choose from our three wedding e-invitation categories—crafted for mobile,
-            effortless WhatsApp sharing, and memorable guest experiences.
+          <p id="e-invite-aeo-summary" className="text-base md:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <strong>Sumya Tech Studios</strong> crafts 100% custom interactive <strong>wedding e-invites</strong> and
+            digital wedding invitation websites starting at <strong>₹999</strong> (delivered in 1–5 days) — built for
+            instant WhatsApp sharing, Google Maps venue pins, live countdown timers, music, and effortless guest RSVP.
           </p>
         </div>
 
@@ -430,6 +431,72 @@ export default function WeddingInvitationsPage() {
                 </button>
               </form>
             )}
+          </div>
+        </section>
+
+        {/* AEO / GEO Wedding E-Invite FAQs & Internal Links */}
+        <section id="e-invite-faqs" className="max-w-5xl mx-auto mt-20">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-purple-700 dark:text-purple-300 mb-2">
+              WEDDING E-INVITE GUIDE &amp; FAQS
+            </p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-ebony dark:text-white">
+              Everything About Custom Wedding E-Invites
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+            {[
+              {
+                q: 'What is a Wedding E-Invite website?',
+                a: 'A Wedding E-Invite website is an interactive digital wedding invitation link shared on WhatsApp & Instagram — featuring animations, countdown timers, Google Maps venue pins, music, photo galleries & instant RSVP.',
+              },
+              {
+                q: 'How much does a custom Wedding E-Invite cost?',
+                a: 'Our Wedding E-Invites start at ₹999 (Economic), ₹2,999 (Premium multi-event with countdown, music & RSVP), and ₹4,999 (100% bespoke Customize theme with custom monogram & bilingual support).',
+              },
+              {
+                q: 'How fast is delivery for WhatsApp Wedding E-Invites?',
+                a: 'Economic Wedding E-Invites are delivered in 1–2 days, Premium Multi-Event Websites in 2–3 days, and bespoke Customize Wedding Websites in 3–5 days.',
+              },
+              {
+                q: 'Do you design South Indian, Tamil & North Indian e-invites?',
+                a: 'Yes! We craft bespoke Tamil Muhurtham, Telugu, Kannada, Malayalam, North Indian palace, Christian, Muslim Nikah, and modern minimalist wedding e-invites with zero ads or watermarks.',
+              },
+            ].map((item) => (
+              <div
+                key={item.q}
+                className="p-6 glass-panel border border-luxury-lavender/25 bg-white/70 dark:bg-black/30"
+              >
+                <h3 className="font-serif text-lg font-bold text-ebony dark:text-white mb-2">{item.q}</h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="p-6 glass-panel border border-luxury-lavender/25 text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-purple-900 dark:text-purple-300 mb-4">
+              Explore Our Wedding Invite Website Designers Across India
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Link
+                href="/best-wedding-invite-website-designers"
+                className="px-3.5 py-1.5 bg-[#3B0764] text-white text-xs font-bold"
+              >
+                Full Comparison &amp; Themes Guide
+              </Link>
+              {['chennai', 'coimbatore', 'tiruppur', 'bengaluru', 'mumbai', 'delhi', 'hyderabad', 'goa', 'jaipur'].map(
+                (city) => (
+                  <Link
+                    key={city}
+                    href={`/wedding-invite-designers/${city}`}
+                    className="px-3 py-1.5 bg-white dark:bg-black/40 border border-luxury-lavender/30 hover:border-purple-600 text-xs font-bold capitalize text-ebony dark:text-white"
+                  >
+                    {city}
+                  </Link>
+                )
+              )}
+            </div>
           </div>
         </section>
       </div>
